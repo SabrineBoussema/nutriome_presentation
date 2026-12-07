@@ -21,7 +21,7 @@ import {
 } from 'lucide-react'
 import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
-import { products } from '../data/products'
+import { catalog, themeCatalog } from '../data/products'
 import { DEFAULT_PORTRAIT, type EventConfig, type ScreenId } from './eventConfig'
 import { Backdrop, Eyebrow, GOLD, LogoBadge, QrCard } from './ui'
 
@@ -152,7 +152,7 @@ const PILLARS = [
 ]
 
 function About() {
-  const shots = products.slice(0, 5)
+  const shots = catalog.slice(0, 5)
   return (
     <Frame>
       <div className="grid h-full grid-cols-[1fr_640px] gap-14 px-[120px] py-[90px]">
@@ -254,7 +254,7 @@ function Vision() {
 }
 
 function Range({ config, now }: ScreenProps) {
-  const list = products
+  const list = catalog
   const spot = Math.floor(now / 3200) % list.length
   return (
     <Frame>
@@ -498,7 +498,7 @@ function Speaker({ config }: ScreenProps) {
 }
 
 function Malek({ config }: ScreenProps) {
-  const featured = ['biodigest', 'bio3mag'].map((id) => products.find((p) => p.id === id)).filter((p) => p !== undefined)
+  const featured = themeCatalog
   return (
     <Frame>
       <div className="grid h-full grid-cols-[1fr_640px] items-center gap-16 px-[140px]">
@@ -512,7 +512,7 @@ function Malek({ config }: ScreenProps) {
             </Title>
           </motion.div>
           <motion.p {...up(0.35)} className="mt-8 max-w-[1000px] text-[38px] leading-snug text-white/85">
-            Présentation de deux compléments alimentaires Nutriome Labs en lien avec la thématique de ce soir.
+            Présentation de trois compléments alimentaires Nutriome Labs en lien avec la thématique de ce soir.
           </motion.p>
           <motion.p {...up(0.55)} className="mt-12 flex items-center gap-5 font-serif text-[64px]">
             <span className="h-[4px] w-20 rounded-full" style={{ background: GOLD }} />
@@ -520,19 +520,27 @@ function Malek({ config }: ScreenProps) {
           </motion.p>
         </div>
         <div className="relative h-[620px]">
-          {featured.map((p, i) => (
-            <motion.img
-              key={p.id}
-              src={p.image}
-              alt={p.name}
-              draggable={false}
-              className="absolute w-[400px] rounded-[22px] bg-white shadow-[0_50px_100px_-40px_rgba(0,0,0,.9)]"
-              style={{ left: i ? 200 : 0, top: i ? 250 : 20, rotate: i ? 5 : -5 }}
-              initial={{ opacity: 0, x: 120 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.6 + i * 0.3, duration: 1, ease: EASE }}
-            />
-          ))}
+          {featured.map((p, i) => {
+            const offset = i - (featured.length - 1) / 2
+            return (
+              <motion.img
+                key={p.id}
+                src={p.image}
+                alt={p.name}
+                draggable={false}
+                className="absolute w-[360px] rounded-[22px] bg-white shadow-[0_50px_100px_-40px_rgba(0,0,0,.9)]"
+                style={{
+                  left: 90 + offset * 120,
+                  top: 40 + Math.abs(offset) * 110 + (offset > 0 ? 40 : 0),
+                  rotate: offset * 7,
+                  zIndex: 10 - Math.abs(offset),
+                }}
+                initial={{ opacity: 0, x: 120 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.6 + i * 0.25, duration: 1, ease: EASE }}
+              />
+            )
+          })}
         </div>
       </div>
     </Frame>

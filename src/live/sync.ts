@@ -85,7 +85,9 @@ export function broadcastTransport(): SyncTransport {
 function loadConfig(): EventConfig {
   const stored = read<Partial<EventConfig>>(KEY.config)
   if (!stored) return DEFAULT_EVENT
-  const migrate = (stored.version ?? 2) < 3
+  const v = stored.version ?? 2
+  const migrate = v < 3
+  const migrateProducts = v < 4
   const screens: ScreenDef[] = DEFAULT_EVENT.screens.map((d) => {
     const s = stored.screens?.find((x) => x.id === d.id)
     const merged = s ? { ...d, loop: s.loop, duration: s.duration } : d
@@ -94,13 +96,26 @@ function loadConfig(): EventConfig {
   })
   const known = new Set(screens.map((s) => s.id))
   const loopOrder = (migrate ? DEFAULT_EVENT.loopOrder : (stored.loopOrder ?? DEFAULT_EVENT.loopOrder)).filter((id) => known.has(id))
-  return { ...DEFAULT_EVENT, ...stored, version: 3, screens, loopOrder, speaker: { ...DEFAULT_EVENT.speaker, ...stored.speaker } }
+  const presenter = {
+    ...DEFAULT_EVENT.presenter,
+    ...stored.presenter,
+    ...(migrateProducts ? { topic: DEFAULT_EVENT.presenter.topic } : {}),
+  }
+  const program = (stored.program ?? DEFAULT_EVENT.program).map((item) =>
+    migrateProducts && /deux compléments/.test(item.title) ? { ...item, title: item.title.replace('deux', 'trois') } : item,
+  )
+  return { ...DEFAULT_EVENT, ...stored, version: 4, screens, loopOrder, speaker: { ...DEFAULT_EVENT.speaker, ...stored.speaker }, presenter, program }
 }
 
 export function loadNotes(): NoteDef[] {
   const stored = read<NoteDef[]>(KEY.notes)
   if (!stored) return DEFAULT_NOTES
-  return DEFAULT_NOTES.map((d) => stored.find((s) => s.id === d.id) ?? d)
+  return DEFAULT_NOTES.map((d) => {
+    const s = stored.find((x) => x.id === d.id)
+    if (!s) return d
+    if (s.text.includes('deux compléments alimentaires Nutriome Labs')) return d
+    return s
+  })
 }
 export function saveNotes(notes: NoteDef[]) {
   write(KEY.notes, notes)

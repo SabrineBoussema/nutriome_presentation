@@ -44,7 +44,7 @@ export interface ProgramItem {
 }
 
 export interface EventConfig {
-  version: 3
+  version: 4
   eyebrow: string
   theme: string
   /** ISO date-time with offset, e.g. 2026-11-26T19:30:00+01:00 */
@@ -89,17 +89,17 @@ export const SCREENS: ScreenDef[] = [
 export const LOOP_ORDER: ScreenId[] = ['welcome', 'theme', 'about', 'vision', 'range', 'collaborate']
 
 export const DEFAULT_EVENT: EventConfig = {
-  version: 3,
+  version: 4,
   eyebrow: 'EPU scientifique',
   theme: 'Syndrome de l’intestin irritable : quelle place pour les compléments alimentaires ?',
   startsAt: '2026-11-26T19:30:00+01:00',
   // portrait '' = official portrait bundled with the app (an uploaded photo is stored as a data URL)
   speaker: { name: 'Dr Amin GASMI', title: 'Conférencier international', portrait: '' },
-  presenter: { name: 'Malek Nabli', topic: 'Présentation de deux compléments alimentaires Nutriome Labs' },
+  presenter: { name: 'Malek Nabli', topic: 'Présentation de trois compléments alimentaires Nutriome Labs' },
   program: [
     { title: 'Accueil et introduction', speaker: 'Nutriome Labs' },
     { title: 'Intervention scientifique', speaker: 'Dr Amin Gasmi' },
-    { title: 'Présentation de deux compléments alimentaires', speaker: 'Malek Nabli' },
+    { title: 'Présentation de trois compléments alimentaires', speaker: 'Malek Nabli' },
     { title: 'Reprise de la conférence scientifique', speaker: 'Dr Amin Gasmi' },
     { title: 'Questions et réponses', speaker: 'Avec les participants' },
     { title: 'Remerciements et clôture', speaker: 'Nutriome Labs' },

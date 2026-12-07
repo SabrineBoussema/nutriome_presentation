@@ -1359,7 +1359,12 @@ export const products: Product[] = [
 const RANGE_ORDER = ['bioberberine', 'bioq10', 'biodigest', 'bio3mag', 'biod3k2', 'biogrippal']
 
 /** Theme of this meeting — detailed slides only. */
-const THEME_ORDER = ['biodigest', 'bio3mag']
+const THEME_ORDER = [
+  'biogrippal',
+  'biod3k2',
+  'bio3mag',
+  // 'biodigest',
+]
 
 function sortBy(order: string[]) {
   return (a: { id: string }, b: { id: string }) => {

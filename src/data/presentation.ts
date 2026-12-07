@@ -278,8 +278,8 @@ export function buildDeck(onlySlug?: string, mode: PresentationMode = 'scientifi
       section: S.range,
       title: { fr: 'Notre gamme', en: 'Our range' },
       notes: {
-        fr: 'Montrer la gamme complète. Ce soir, on développe seulement les deux formules du thème : BioDigest puis Bio3Mag.',
-        en: 'Show the full range. Tonight we only develop the two theme formulas: BioDigest then Bio3Mag.',
+        fr: 'Montrer la gamme complète. Ce soir, on développe seulement trois formules : BioGrippal, BioD3K2, puis Bio3Mag.',
+        en: 'Show the full range. Tonight we only develop three formulas: BioGrippal, BioD3K2, then Bio3Mag.',
       },
     }]),
     ...themeCatalog.flatMap((p) => productSlides(p, mode)),

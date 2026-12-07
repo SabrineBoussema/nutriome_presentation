@@ -115,7 +115,7 @@ Nous avons la chance de l'aborder ce soir avec un expert.`,
     text: `Voici comment va se dérouler notre soirée.
 
 **Le Dr Amin Gasmi ouvrira la partie scientifique.**
-Ensuite, **Malek Nabli vous présentera brièvement deux compléments alimentaires Nutriome Labs**, en lien avec la thématique.
+Ensuite, **Malek Nabli vous présentera brièvement trois compléments alimentaires Nutriome Labs**, en lien avec la thématique.
 Le Dr Gasmi reprendra alors la parole pour la suite de son intervention.
 
 [pause]
@@ -145,7 +145,7 @@ Docteur, **merci de tout cœur d'avoir accepté notre invitation**, et de prendr
 **Merci beaucoup Docteur** pour cette première partie, très riche.
 
 [pause]
-De la science à la micronutrition : je vais maintenant laisser la parole à **Malek Nabli**, qui va vous présenter **deux compléments alimentaires Nutriome Labs**, en lien avec la thématique de ce soir.
+De la science à la micronutrition : je vais maintenant laisser la parole à **Malek Nabli**, qui va vous présenter **trois compléments alimentaires Nutriome Labs**, en lien avec la thématique de ce soir.
 
 Malek, à vous. [sourire]
 
