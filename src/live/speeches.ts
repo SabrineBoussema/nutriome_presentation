@@ -91,7 +91,7 @@ Ensemble, faisons avancer une micronutrition fondée sur la science, l'écoute e
 C'est un espace dédié aux professionnels de santé : des EPU comme celui de ce soir, des masterclasses, des conférences avec des experts, des replays des interventions.
 
 [pause]
-**Vous pouvez y accéder en scannant le QR code à l'écran**, ou sur www.nutriome.tn.`,
+**Pour accéder aux formations, scannez le QR code à l'écran**, ou rendez-vous sur **www.nutriome.tn/academy**.`,
   },
   {
     id: 'theme',
@@ -101,11 +101,11 @@ C'est un espace dédié aux professionnels de santé : des EPU comme celui de ce
     text: `[respirer]
 J'en viens maintenant au cœur de notre soirée.
 
-Le thème de ce soir : **« Syndrome de l'intestin irritable : quelle place pour les compléments alimentaires ? »**
+Le thème de ce soir : **« Immunité et infections respiratoires hivernales : prévention et place de la micronutrition. »**
 
 [pause]
-C'est un sujet que vous rencontrez au quotidien dans vos consultations et à l'officine, et sur lequel les questions sont nombreuses.
-Nous avons la chance de l'aborder ce soir avec un expert.`,
+C'est une thématique saisonnière, suffisamment large pour toucher plusieurs spécialités, et pour permettre une discussion scientifique nuancée.
+Vous la rencontrez au quotidien en consultation et à l'officine. Nous avons la chance de l'aborder ce soir avec un expert.`,
   },
   {
     id: 'program',
@@ -115,7 +115,7 @@ Nous avons la chance de l'aborder ce soir avec un expert.`,
     text: `Voici comment va se dérouler notre soirée.
 
 **Le Dr Amin Gasmi ouvrira la partie scientifique.**
-Ensuite, **Malek Nabli vous présentera brièvement trois compléments alimentaires Nutriome Labs**, en lien avec la thématique.
+Ensuite, **Malek Nabli vous présentera brièvement trois compléments alimentaires Nutriome Labs** — BioGrippal, BioD3K2 et Bio3Mag — en lien avec la thématique.
 Le Dr Gasmi reprendra alors la parole pour la suite de son intervention.
 
 [pause]
@@ -145,11 +145,24 @@ Docteur, **merci de tout cœur d'avoir accepté notre invitation**, et de prendr
 **Merci beaucoup Docteur** pour cette première partie, très riche.
 
 [pause]
-De la science à la micronutrition : je vais maintenant laisser la parole à **Malek Nabli**, qui va vous présenter **trois compléments alimentaires Nutriome Labs**, en lien avec la thématique de ce soir.
+De la science à la micronutrition : je vais maintenant laisser la parole à **Malek Nabli**, qui va vous présenter **trois compléments alimentaires Nutriome Labs** — **BioGrippal, BioD3K2 et Bio3Mag** — en lien avec l'immunité et la micronutrition.
 
 Malek, à vous. [sourire]
 
 (Après l'écran : cliquer sur « Présentation produits ».)`,
+  },
+  {
+    id: 'presentation',
+    group: 'screen',
+    label: 'Pendant la présentation produits',
+    text: `(Malek présente BioGrippal, puis BioD3K2, puis Bio3Mag. Durée visée : environ 10 minutes.)
+
+[regarder le chat]
+– Noter les questions sur les produits : elles seront lues pendant les questions-réponses.
+– Si Malek le demande, passer les diapositives depuis la régie (← → ou les boutons « Diapo »).
+– À la dernière diapositive (Contact) : cliquer sur « Reprendre la conférence ».
+
+(Si le temps presse, prévenir Malek discrètement dans le chat privé.)`,
   },
   {
     id: 'resume',
@@ -200,13 +213,10 @@ Et surtout, **merci à vous tous**, professionnels de santé, pour votre présen
     screen: 'next',
     group: 'screen',
     label: 'Prochain rendez-vous',
-    text: `Avant de nous quitter, notez déjà notre prochain rendez-vous scientifique :
-
-**le 8 décembre 2026**, sur le thème :
-**« Immunité et infections respiratoires saisonnières : quels apports de la phytothérapie et des micronutriments ? »**
+    text: `Avant de nous quitter : **les dates des prochaines rencontres seront communiquées sur www.nutriome.tn.**
 
 [pause]
-Retrouvez toutes nos rencontres sur www.nutriome.tn.
+Retrouvez toutes nos rencontres et nos formations sur **Nutriome Academy** : scannez le QR code à l'écran, ou rendez-vous sur www.nutriome.tn/academy.
 
 [sourire] [caméra]
 Merci encore, et **excellente soirée à toutes et à tous.**`,
@@ -273,14 +283,14 @@ Réflexes :
     label: 'Questions préparées',
     text: `Pour lancer la discussion si le chat est calme :
 
-1. « Docteur, en pratique, **comment orientez-vous le choix d'un complément alimentaire** chez un patient qui souffre du syndrome de l'intestin irritable ? »
+1. « Docteur, en pratique, **comment abordez-vous la prévention des infections respiratoires hivernales** du côté de la micronutrition ? »
 [pause]
-2. « Quelle place donnez-vous aux **mesures hygiéno-diététiques** avant ou à côté des compléments alimentaires ? »
+2. « Quelle place donnez-vous à la **vitamine D et au zinc**, au regard des données disponibles, dans le fonctionnement du système immunitaire ? »
 [pause]
 3. « Au comptoir, **quels signes doivent amener le pharmacien à orienter vers un médecin** plutôt que de conseiller un complément ? »
 [pause]
-4. « Combien de temps conseillez-vous d'attendre avant d'**évaluer si une approche est utile** pour le patient ? »
+4. « Comment distinguer, avec le patient, **un complément alimentaire d'un médicament** dans ce contexte hivernal ? »
 [pause]
-5. « Quels sont, selon vous, **les points sur lesquels la recherche doit encore progresser** dans ce domaine ? »`,
+5. « Quels sont, selon vous, **les points sur lesquels la recherche doit encore progresser** concernant immunité et micronutrition ? »`,
   },
 ]

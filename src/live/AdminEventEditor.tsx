@@ -57,7 +57,7 @@ export function AdminEventEditor({ config, onChange }: { config: EventConfig; on
   const importJson = async (file: File) => {
     try {
       const parsed = JSON.parse(await file.text()) as Partial<EventConfig>
-      onChange({ ...DEFAULT_EVENT, ...parsed, version: 4 })
+      onChange({ ...DEFAULT_EVENT, ...parsed, version: 5 })
     } catch {
       window.alert('Fichier invalide.')
     }
@@ -120,6 +120,13 @@ export function AdminEventEditor({ config, onChange }: { config: EventConfig; on
         <Field label="Présentation produits par">
           <input className={input} value={config.presenter.name} onChange={(e) => set('presenter', { ...config.presenter, name: e.target.value })} />
         </Field>
+        <Field label="Sujet de la présentation produits">
+          <textarea
+            className={`${input} min-h-[64px]`}
+            value={config.presenter.topic}
+            onChange={(e) => set('presenter', { ...config.presenter, topic: e.target.value })}
+          />
+        </Field>
       </Section>
 
       <Section title="Programme">
@@ -169,6 +176,12 @@ export function AdminEventEditor({ config, onChange }: { config: EventConfig; on
       <Section title="Liens et QR codes">
         <Field label="Site web (QR)">
           <input className={input} value={config.academyUrl} onChange={(e) => set('academyUrl', e.target.value)} />
+        </Field>
+        <Field label="Formations — Nutriome Academy (QR)">
+          <input className={input} value={config.trainingUrl} onChange={(e) => set('trainingUrl', e.target.value)} />
+        </Field>
+        <Field label="Libellé des formations">
+          <input className={input} value={config.trainingLabel} onChange={(e) => set('trainingLabel', e.target.value)} />
         </Field>
         <Field label="Canal de contact (QR)">
           <input className={input} value={config.contactUrl} onChange={(e) => set('contactUrl', e.target.value)} />

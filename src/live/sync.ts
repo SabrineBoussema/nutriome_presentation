@@ -32,10 +32,22 @@ export const INITIAL_STATE: LiveState = {
   rev: 0,
 }
 
+/** Position of the product deck shown in the projection window (reported by /presentation). */
+export interface DeckPosition {
+  index: number
+  total: number
+  title: string
+  at: number
+}
+
+export type DeckCommand = 'next' | 'prev' | 'first'
+
 type Message =
   | { type: 'state'; state: LiveState }
   | { type: 'config'; config: EventConfig }
   | { type: 'hello'; role: 'live' | 'presentation' | 'admin'; at: number }
+  | { type: 'deck-cmd'; cmd: DeckCommand; at: number }
+  | { type: 'deck-pos'; pos: DeckPosition }
 
 export interface SyncTransport {
   publish(msg: Message): void
@@ -88,6 +100,7 @@ function loadConfig(): EventConfig {
   const v = stored.version ?? 2
   const migrate = v < 3
   const migrateProducts = v < 4
+  const migrateTheme = v < 5
   const screens: ScreenDef[] = DEFAULT_EVENT.screens.map((d) => {
     const s = stored.screens?.find((x) => x.id === d.id)
     const merged = s ? { ...d, loop: s.loop, duration: s.duration } : d
@@ -99,26 +112,57 @@ function loadConfig(): EventConfig {
   const presenter = {
     ...DEFAULT_EVENT.presenter,
     ...stored.presenter,
-    ...(migrateProducts ? { topic: DEFAULT_EVENT.presenter.topic } : {}),
+    ...(migrateProducts || migrateTheme ? { topic: DEFAULT_EVENT.presenter.topic } : {}),
   }
-  const program = (stored.program ?? DEFAULT_EVENT.program).map((item) =>
-    migrateProducts && /deux compléments/.test(item.title) ? { ...item, title: item.title.replace('deux', 'trois') } : item,
-  )
-  return { ...DEFAULT_EVENT, ...stored, version: 4, screens, loopOrder, speaker: { ...DEFAULT_EVENT.speaker, ...stored.speaker }, presenter, program }
+  const program = migrateTheme
+    ? DEFAULT_EVENT.program
+    : (stored.program ?? DEFAULT_EVENT.program).map((item) =>
+        migrateProducts && /deux compléments/.test(item.title) ? { ...item, title: item.title.replace('deux', 'trois') } : item,
+      )
+  return {
+    ...DEFAULT_EVENT,
+    ...stored,
+    version: 5,
+    ...(migrateTheme ? { theme: DEFAULT_EVENT.theme, startsAt: DEFAULT_EVENT.startsAt, next: DEFAULT_EVENT.next } : {}),
+    screens,
+    loopOrder,
+    speaker: { ...DEFAULT_EVENT.speaker, ...stored.speaker },
+    presenter,
+    program,
+  }
 }
 
+function isStaleNote(id: string, text: string) {
+  if (/intestin irritable|phytothérapie et des micronutriments|8 décembre 2026|deux compléments alimentaires Nutriome Labs/.test(text)) {
+    return true
+  }
+  if ((id === 'malek' || id === 'program') && !text.includes('BioGrippal')) return true
+  if (id === 'theme' && !text.includes('infections respiratoires hivernales')) return true
+  return false
+}
+
+/**
+ * Édition des discours : à changer pour chaque nouvel EPU. Les notes modifiées lors d'une édition
+ * précédente sont alors ignorées (les textes par défaut du nouvel EPU reprennent la main).
+ */
+export const NOTES_EDITION = '2026-12-08'
+
+type StoredNotes = NoteDef[] | { edition: string; notes: NoteDef[] }
+
 export function loadNotes(): NoteDef[] {
-  const stored = read<NoteDef[]>(KEY.notes)
+  const stored = read<StoredNotes>(KEY.notes)
   if (!stored) return DEFAULT_NOTES
+  // Legacy format (plain array): keep edits that are not about a previous EPU
+  const legacy = Array.isArray(stored)
+  const list = legacy ? stored : stored.edition === NOTES_EDITION ? stored.notes : []
   return DEFAULT_NOTES.map((d) => {
-    const s = stored.find((x) => x.id === d.id)
-    if (!s) return d
-    if (s.text.includes('deux compléments alimentaires Nutriome Labs')) return d
+    const s = list.find((x) => x.id === d.id)
+    if (!s || (legacy && isStaleNote(d.id, s.text))) return d
     return s
   })
 }
 export function saveNotes(notes: NoteDef[]) {
-  write(KEY.notes, notes)
+  write(KEY.notes, { edition: NOTES_EDITION, notes })
 }
 
 /** Screen shown right now (waiting loop is derived from a shared clock, so every window agrees). */
@@ -175,6 +219,8 @@ export function useLiveSync(role: 'live' | 'presentation' | 'admin', transport?:
   const [state, setState] = useState<LiveState>(() => read<LiveState>(KEY.state) ?? INITIAL_STATE)
   const [config, setConfigState] = useState<EventConfig>(loadConfig)
   const [peerSeen, setPeerSeen] = useState<number | null>(null)
+  const [deck, setDeck] = useState<DeckPosition | null>(null)
+  const [deckCmd, setDeckCmd] = useState<{ cmd: DeckCommand; at: number } | null>(null)
   const transportRef = useRef<SyncTransport | null>(null)
   if (!transportRef.current) transportRef.current = transport ?? broadcastTransport()
   const stateRef = useRef(state)
@@ -186,6 +232,8 @@ export function useLiveSync(role: 'live' | 'presentation' | 'admin', transport?:
       if (msg.type === 'state' && msg.state.rev >= stateRef.current.rev) setState(msg.state)
       if (msg.type === 'config') setConfigState(msg.config)
       if (msg.type === 'hello' && msg.role !== role) setPeerSeen(msg.at)
+      if (msg.type === 'deck-pos' && role !== 'presentation') setDeck(msg.pos)
+      if (msg.type === 'deck-cmd' && role === 'presentation') setDeckCmd({ cmd: msg.cmd, at: msg.at })
     })
     const hello = () => t.publish({ type: 'hello', role, at: Date.now() })
     hello()
@@ -211,7 +259,14 @@ export function useLiveSync(role: 'live' | 'presentation' | 'admin', transport?:
     transportRef.current!.publish({ type: 'config', config })
   }, [])
 
-  return { state, config, update, setConfig, peerSeen }
+  /** Régie → fenêtre de projection : piloter la présentation produits. */
+  const sendDeck = useCallback((cmd: DeckCommand) => transportRef.current!.publish({ type: 'deck-cmd', cmd, at: Date.now() }), [])
+  /** Fenêtre de projection → régie : diapositive affichée. */
+  const reportDeck = useCallback((pos: Omit<DeckPosition, 'at'>) => {
+    transportRef.current!.publish({ type: 'deck-pos', pos: { ...pos, at: Date.now() } })
+  }, [])
+
+  return { state, config, update, setConfig, peerSeen, deck, deckCmd, sendDeck, reportDeck }
 }
 
 export const LIVE_WINDOW_FLAG = 'nutriome-live-window'

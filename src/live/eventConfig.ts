@@ -44,7 +44,7 @@ export interface ProgramItem {
 }
 
 export interface EventConfig {
-  version: 4
+  version: 5
   eyebrow: string
   theme: string
   /** ISO date-time with offset, e.g. 2026-11-26T19:30:00+01:00 */
@@ -57,6 +57,9 @@ export interface EventConfig {
   contactUrl: string
   contactLabel: string
   websiteLabel: string
+  /** QR « Accéder aux formations » (Nutriome Academy) */
+  trainingUrl: string
+  trainingLabel: string
   /** Opened in the projection window by « Présentation produits » */
   handoverUrl: string
   /** Screen definitions, in manual running order (phases B then C) */
@@ -89,29 +92,31 @@ export const SCREENS: ScreenDef[] = [
 export const LOOP_ORDER: ScreenId[] = ['welcome', 'theme', 'about', 'vision', 'range', 'collaborate']
 
 export const DEFAULT_EVENT: EventConfig = {
-  version: 4,
+  version: 5,
   eyebrow: 'EPU scientifique',
-  theme: 'Syndrome de l’intestin irritable : quelle place pour les compléments alimentaires ?',
-  startsAt: '2026-11-26T19:30:00+01:00',
+  theme: 'Immunité et infections respiratoires hivernales : prévention et place de la micronutrition',
+  startsAt: '2026-12-08T19:30:00+01:00',
   // portrait '' = official portrait bundled with the app (an uploaded photo is stored as a data URL)
   speaker: { name: 'Dr Amin GASMI', title: 'Conférencier international', portrait: '' },
-  presenter: { name: 'Malek Nabli', topic: 'Présentation de trois compléments alimentaires Nutriome Labs' },
+  presenter: { name: 'Malek Nabli', topic: 'Présentation de BioGrippal, BioD3K2 et Bio3Mag, en lien avec la thématique de ce soir' },
   program: [
     { title: 'Accueil et introduction', speaker: 'Nutriome Labs' },
     { title: 'Intervention scientifique', speaker: 'Dr Amin Gasmi' },
-    { title: 'Présentation de trois compléments alimentaires', speaker: 'Malek Nabli' },
+    { title: 'Présentation de BioGrippal, BioD3K2 et Bio3Mag', speaker: 'Malek Nabli' },
     { title: 'Reprise de la conférence scientifique', speaker: 'Dr Amin Gasmi' },
     { title: 'Questions et réponses', speaker: 'Avec les participants' },
     { title: 'Remerciements et clôture', speaker: 'Nutriome Labs' },
   ],
   next: {
-    date: '8 décembre 2026',
-    theme: 'Immunité et infections respiratoires saisonnières : quels apports de la phytothérapie et des micronutriments ?',
+    date: 'Prochainement',
+    theme: 'Les dates des prochaines rencontres seront communiquées sur www.nutriome.tn',
   },
   academyUrl: 'https://www.nutriome.tn',
   contactUrl: 'tel:+21651858560',
   contactLabel: '+216 51 85 85 60',
   websiteLabel: 'www.nutriome.tn',
+  trainingUrl: 'https://www.nutriome.tn/academy',
+  trainingLabel: 'nutriome.tn/academy',
   handoverUrl: '/presentation?slide=3',
   screens: SCREENS,
   loopOrder: LOOP_ORDER,

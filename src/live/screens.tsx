@@ -315,7 +315,7 @@ const ACADEMY = [
 function Academy({ config }: ScreenProps) {
   return (
     <Frame>
-      <div className="grid h-full grid-cols-[1fr_560px] gap-16 px-[120px] py-[90px]">
+      <div className="grid h-full grid-cols-[1fr_640px] gap-16 px-[120px] py-[90px]">
         <div className="flex flex-col justify-center">
           <motion.div {...up(0)}>
             <Eyebrow>Nutriome Academy</Eyebrow>
@@ -335,9 +335,9 @@ function Academy({ config }: ScreenProps) {
           </div>
         </div>
         <motion.div {...up(0.6)} className="flex flex-col items-center justify-center gap-8">
-          <QrCard url={config.academyUrl} label={config.websiteLabel} caption="Accéder à la plateforme" />
+          <QrCard url={config.trainingUrl} label={config.trainingLabel} caption="Accéder aux formations" />
           <p className="flex items-center gap-3 text-[30px] text-white/85">
-            <Globe className="size-8 text-[#f2c26f]" /> {config.websiteLabel}
+            <Globe className="size-8 text-[#f2c26f]" /> {config.trainingUrl.replace(/^https?:\/\//, '')}
           </p>
         </motion.div>
       </div>
@@ -512,7 +512,7 @@ function Malek({ config }: ScreenProps) {
             </Title>
           </motion.div>
           <motion.p {...up(0.35)} className="mt-8 max-w-[1000px] text-[38px] leading-snug text-white/85">
-            Présentation de trois compléments alimentaires Nutriome Labs en lien avec la thématique de ce soir.
+            {config.presenter.topic}
           </motion.p>
           <motion.p {...up(0.55)} className="mt-12 flex items-center gap-5 font-serif text-[64px]">
             <span className="h-[4px] w-20 rounded-full" style={{ background: GOLD }} />
@@ -721,7 +721,7 @@ function Next({ config }: ScreenProps) {
         </div>
         <motion.div {...up(0.7)} className="flex flex-col items-center gap-8">
           <LogoBadge size="lg" />
-          <QrCard url={config.academyUrl} label={config.websiteLabel} caption="Notre site" />
+          <QrCard url={config.trainingUrl} label={config.trainingLabel} caption="Accéder aux formations" />
         </motion.div>
       </div>
     </Frame>

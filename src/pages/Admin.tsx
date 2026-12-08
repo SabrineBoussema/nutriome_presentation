@@ -6,7 +6,7 @@ import { AdminEventEditor } from '../live/AdminEventEditor'
 import type { EventConfig, ScreenId } from '../live/eventConfig'
 import { ModeratorTeleprompter } from '../live/ModeratorTeleprompter'
 import { ScreenView } from '../live/screens'
-import { currentScreen, loopAt, loopPosition, loopScreens, runOrder, useLiveSync, useNow } from '../live/sync'
+import { currentScreen, loopAt, loopPosition, loopScreens, runOrder, useLiveSync, useNow, type DeckCommand, type DeckPosition } from '../live/sync'
 import { Stage } from '../live/ui'
 
 const BG = '#071a12'
@@ -20,6 +20,52 @@ function Preview({ id, config, now }: { id: ScreenId; config: EventConfig; now: 
         <ScreenView id={id} config={config} now={now} />
       </Stage>
     </MotionConfig>
+  )
+}
+
+/** « Dr Amin GASMI » → « Dr Amin Gasmi » */
+function titleCase(name: string) {
+  return name.replace(/\b([A-ZÀ-Ý])([A-ZÀ-Ý'’-]+)\b/g, (_, a: string, b: string) => a + b.toLowerCase())
+}
+
+/** « Dr Amin GASMI » → « Dr Amin » (as the moderator says it) */
+function shortName(name: string) {
+  const words = titleCase(name).trim().split(/\s+/)
+  return /^(dr|pr)\.?$/i.test(words[0] ?? '') ? words.slice(0, 2).join(' ') : words.join(' ')
+}
+
+/** Shown instead of the screen preview while the projection window displays the product deck. */
+function DeckPanel({ deck, onCmd }: { deck: DeckPosition | null; onCmd: (cmd: DeckCommand) => void }) {
+  return (
+    <div
+      style={{ aspectRatio: '16 / 9', background: 'radial-gradient(circle at 30% 20%, #123a5c, #0a1626 70%)' }}
+      className="flex flex-col items-center justify-center gap-5 p-8 text-center"
+    >
+      <MonitorPlay className="size-12" style={{ color: GOLD }} />
+      <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-white/60">Présentation produits en cours</p>
+      {deck ? (
+        <>
+          <p className="max-w-[80%] font-serif text-[clamp(22px,3vw,40px)] leading-tight">{deck.title}</p>
+          <div className="flex w-[min(420px,80%)] items-center gap-3">
+            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/15">
+              <div className="h-full rounded-full" style={{ width: `${((deck.index + 1) / deck.total) * 100}%`, background: GOLD }} />
+            </div>
+            <span className="text-[14px] font-semibold tabular-nums text-white/75">
+              {deck.index + 1} / {deck.total}
+            </span>
+          </div>
+          {deck.index > 0 && (
+            <button type="button" onClick={() => onCmd('first')} className="text-[12.5px] text-white/55 underline hover:text-white">
+              Revenir à la première diapo
+            </button>
+          )}
+        </>
+      ) : (
+        <p className="max-w-[80%] text-[15px] text-white/70">
+          En attente de la fenêtre de projection… Vérifiez que l’écran /live est ouvert : il bascule automatiquement sur la présentation.
+        </p>
+      )}
+    </div>
   )
 }
 
@@ -39,7 +85,7 @@ function Big({ children, onClick, style, title }: { children: ReactNode; onClick
 
 /** AdminControlPanel — régie simple : un aperçu, Précédent / Suivant, le déroulé, les notes. */
 export default function Admin() {
-  const { state, config, update, setConfig, peerSeen } = useLiveSync('admin')
+  const { state, config, update, setConfig, peerSeen, deck, sendDeck } = useLiveSync('admin')
   const now = useNow(500)
   const [settings, setSettings] = useState(false)
   const screen = currentScreen(state, config, now)
@@ -49,7 +95,15 @@ export default function Admin() {
   const order = runOrder(config)
   const waiting = state.mode === 'waiting'
   const presenting = state.view === 'presentation'
-  const label = (id: ScreenId) => config.screens.find((s) => s.id === id)?.label ?? id
+  const deckLive = presenting && deck !== null && now - deck.at < 5000
+  // Names follow the event settings (a new EPU only needs /admin → paramètres)
+  const speakerShort = shortName(config.speaker.name)
+  const presenterFirst = config.presenter.name.trim().split(/\s+/)[0] || 'l’intervenant'
+  const label = (id: ScreenId) => {
+    if (id === 'speaker') return titleCase(config.speaker.name)
+    if (id === 'malek') return `Présentation de ${presenterFirst}`
+    return config.screens.find((s) => s.id === id)?.label ?? id
+  }
 
   useEffect(() => {
     document.title = 'Régie EPU — Nutriome Labs'
@@ -64,6 +118,10 @@ export default function Admin() {
 
   const step = useCallback(
     (dir: 1 | -1) => {
+      if (presenting) {
+        sendDeck(dir === 1 ? 'next' : 'prev')
+        return
+      }
       if (waiting) {
         const target = loop[(pos.index + dir + loop.length) % loop.length]
         if (target) update({ loop: loopAt(config, target.id, state.loop.running, Date.now()) })
@@ -72,7 +130,7 @@ export default function Admin() {
       const i = order.indexOf(state.screen)
       show(order[i < 0 ? 0 : Math.max(0, Math.min(order.length - 1, i + dir))])
     },
-    [waiting, loop, pos.index, config, state.loop.running, state.screen, order, update, show],
+    [presenting, sendDeck, waiting, loop, pos.index, config, state.loop.running, state.screen, order, update, show],
   )
 
   const toggleLoop = useCallback(() => {
@@ -146,18 +204,20 @@ export default function Admin() {
               <span className="font-bold uppercase tracking-[0.16em]" style={{ color: GOLD }}>
                 À l’écran
               </span>
-              <span className="font-semibold">{presenting ? 'Présentation produits' : label(screen)}</span>
+              <span className="font-semibold">{presenting ? `Présentation produits · ${config.presenter.name}` : label(screen)}</span>
               {state.blackout && <span className="rounded bg-black px-2 py-0.5 text-[13px] font-bold">ÉCRAN NOIR</span>}
               <span className="ml-auto text-white/55">
                 {waiting
                   ? state.loop.running
                     ? `Boucle d’attente · suivant dans ${Math.ceil(pos.remaining / 1000)} s`
                     : 'Boucle d’attente en pause'
-                  : `Suivant : ${label(order[Math.max(0, Math.min(order.length - 1, order.indexOf(screen) + 1))])}`}
+                  : presenting
+                    ? 'Ensuite : Reprise de la conférence'
+                    : `Suivant : ${label(order[Math.max(0, Math.min(order.length - 1, order.indexOf(screen) + 1))])}`}
               </span>
             </p>
             <div style={{ position: 'relative', borderRadius: 16, overflow: 'hidden', border: `3px solid ${GOLD}`, maxWidth: 'calc((100vh - 420px) * 16 / 9)' }}>
-              <Preview id={screen} config={config} now={now} />
+              {presenting ? <DeckPanel deck={deckLive ? deck : null} onCmd={sendDeck} /> : <Preview id={screen} config={config} now={now} />}
               {state.blackout && <div style={{ position: 'absolute', inset: 0, background: 'rgb(0 0 0 / 0.85)' }} />}
             </div>
           </div>
@@ -165,11 +225,16 @@ export default function Admin() {
           {/* commandes principales */}
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <Big onClick={() => step(-1)} style={{ background: 'rgb(255 255 255 / 0.1)', minWidth: 160 }} title="←">
-              <ChevronLeft className="size-6" /> Précédent
+              <ChevronLeft className="size-6" /> {presenting ? 'Diapo précédente' : 'Précédent'}
             </Big>
             <Big onClick={() => step(1)} style={{ background: '#1f7a52', minWidth: 200 }} title="→">
-              Suivant <ChevronRight className="size-6" />
+              {presenting ? 'Diapo suivante' : 'Suivant'} <ChevronRight className="size-6" />
             </Big>
+            {presenting && (
+              <Big onClick={() => show('resume')} style={{ background: GOLD, color: '#2a1a03' }} title="Revenir aux écrans EPU">
+                <Undo2 className="size-5" /> Reprendre la conférence
+              </Big>
+            )}
             <Big onClick={toggleLoop} style={{ background: 'rgb(255 255 255 / 0.1)' }} title="Espace">
               {waiting && state.loop.running ? <Pause className="size-5" /> : <Play className="size-5" />}
               {waiting ? (state.loop.running ? 'Pause boucle' : 'Relancer la boucle') : 'Boucle d’attente'}
@@ -188,8 +253,8 @@ export default function Admin() {
                   ['Lancer l’attente', Hourglass, () => update({ mode: 'waiting', view: 'live', blackout: false, loop: loopAt(config, loop[0]?.id ?? 'welcome', true, Date.now()) }), waiting],
                   ['Commencer l’EPU', Rocket, () => { update({ conferenceStartedAt: Date.now() }); show('welcome') }, !waiting && screen === 'welcome' && !presenting],
                   ['Introduction institutionnelle', Landmark, () => show('about'), !waiting && ['about', 'vision', 'collaborate'].includes(screen) && !presenting],
-                  ['Donner la parole au Dr Amin', Mic, () => show('speaker'), !waiting && screen === 'speaker' && !presenting],
-                  ['Lancer la présentation de Malek', MonitorPlay, () => update({ mode: 'live', screen: 'malek', view: 'presentation', blackout: false }), presenting],
+                  [`Donner la parole au ${speakerShort}`, Mic, () => show('speaker'), !waiting && screen === 'speaker' && !presenting],
+                  [`Lancer la présentation de ${presenterFirst}`, MonitorPlay, () => update({ mode: 'live', screen: 'malek', view: 'presentation', blackout: false }), presenting],
                   ['Reprendre la conférence', Undo2, () => show('resume'), !waiting && screen === 'resume' && !presenting],
                   ['Questions-réponses', Hand, () => show('qa'), !waiting && screen === 'qa' && !presenting],
                   ['Clôturer', Power, () => show('thanks'), !waiting && (screen === 'thanks' || screen === 'next') && !presenting],
@@ -221,7 +286,7 @@ export default function Admin() {
                 <p className="mb-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-white/45">{title}</p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                   {config.screens
-                    .filter((s) => s.phase === phase && s.id !== 'academy' && s.id !== 'newcomers')
+                    .filter((s) => s.phase === phase && s.id !== 'newcomers')
                     .map((s) => {
                       const active = !presenting && !waiting && s.id === screen
                       const n = order.indexOf(s.id)
@@ -238,7 +303,7 @@ export default function Admin() {
                           }}
                         >
                           {n >= 0 ? `${n + 1}. ` : ''}
-                          {s.label}
+                          {label(s.id)}
                         </button>
                       )
                     })}
@@ -258,13 +323,13 @@ export default function Admin() {
           </div>
 
           <p className="mt-auto text-[12.5px] text-white/40">
-            Clavier : → suivant · ← précédent · Espace boucle · B écran noir. Sur /live : F ou double-clic = plein écran.
+            Clavier : → suivant · ← précédent (diapos pendant la présentation produits) · Espace boucle · B écran noir. Sur /live : F ou double-clic = plein écran.
           </p>
         </main>
 
         {/* ── notes / paramètres ── */}
         <aside style={{ borderLeft: '1px solid rgb(255 255 255 / 0.1)', display: 'flex', flexDirection: 'column', minHeight: 0, maxHeight: 'calc(100vh - 69px)', overflowY: 'auto' }}>
-          {settings ? <AdminEventEditor config={config} onChange={setConfig} /> : <ModeratorTeleprompter screen={screen} screenLabel={presenting ? 'présentation produits' : label(screen)} />}
+          {settings ? <AdminEventEditor config={config} onChange={setConfig} /> : <ModeratorTeleprompter screen={screen} presenting={presenting} screenLabel={presenting ? 'présentation produits' : label(screen)} />}
         </aside>
       </div>
     </div>

@@ -33,6 +33,8 @@ interface DeckProps {
   extraLink?: { to: string; label: string }
   /** Scientifique / Commercial / Visite express switch in the control bar */
   modeSwitch?: { mode: PresentationMode; onChange: (mode: PresentationMode) => void }
+  /** Called whenever the current slide changes (used by the EPU régie to follow the product deck). */
+  onPosition?: (pos: { index: number; total: number; title: string }) => void
 }
 
 const variants = {
@@ -51,6 +53,7 @@ export function Deck({
   atmosphere = 'navy',
   extraLink,
   modeSwitch,
+  onPosition,
 }: DeckProps) {
   const { l, lang } = useI18n()
   const nav = useDeckNavigation(slides)
@@ -135,6 +138,12 @@ export function Deck({
   useEffect(() => {
     document.title = `${l(slide.title)} · Nutriome Labs`
   }, [slide, l])
+
+  useEffect(() => {
+    const section = l(slide.section)
+    const title = l(slide.title)
+    onPosition?.({ index: nav.index, total: slides.length, title: section && section !== title ? `${section} · ${title}` : title })
+  }, [onPosition, nav.index, slides.length, slide, l])
 
   const goToSlideId = useCallback(
     (id: string, step?: number) => {

@@ -78,7 +78,7 @@ function renderLine(line: string, key: number): ReactNode {
 }
 
 /** ModeratorTeleprompter — discours privés, visibles uniquement dans /admin (stockés localement, jamais diffusés). */
-export function ModeratorTeleprompter({ screen, screenLabel }: { screen: ScreenId; screenLabel?: string }) {
+export function ModeratorTeleprompter({ screen, screenLabel, presenting = false }: { screen: ScreenId; screenLabel?: string; presenting?: boolean }) {
   const [notes, setNotes] = useState<NoteDef[]>(loadNotes)
   const [follow, setFollow] = useState(true)
   const [manual, setManual] = useState<string | null>(null)
@@ -89,7 +89,7 @@ export function ModeratorTeleprompter({ screen, screenLabel }: { screen: ScreenI
   const [focus, setFocus] = useState(false)
   const box = useRef<HTMLDivElement>(null)
 
-  const followed = notes.find((n) => n.screen === screen)
+  const followed = presenting ? notes.find((n) => n.id === 'presentation') : notes.find((n) => n.screen === screen)
   const note = (follow ? followed : undefined) ?? notes.find((n) => n.id === manual) ?? followed ?? notes[0]
 
   useEffect(() => {
