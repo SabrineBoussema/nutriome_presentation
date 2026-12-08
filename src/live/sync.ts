@@ -132,37 +132,63 @@ function loadConfig(): EventConfig {
   }
 }
 
-function isStaleNote(id: string, text: string) {
-  if (/intestin irritable|phytothérapie et des micronutriments|8 décembre 2026|deux compléments alimentaires Nutriome Labs/.test(text)) {
-    return true
-  }
-  if ((id === 'malek' || id === 'program') && !text.includes('BioGrippal')) return true
-  if (id === 'theme' && !text.includes('infections respiratoires hivernales')) return true
-  return false
-}
-
 /**
- * Édition des discours : à changer pour chaque nouvel EPU. Les notes modifiées lors d'une édition
- * précédente sont alors ignorées (les textes par défaut du nouvel EPU reprennent la main).
+ * Édition des discours. Incrémenter pour publier de nouveaux textes par défaut :
+ * les notes d'une édition précédente sont mises de côté (voir NOTES_BACKUP) et
+ * les nouveaux discours s'appliquent immédiatement. L'édition en cours conserve
+ * les modifications de la modératrice.
  */
-export const NOTES_EDITION = '2026-12-08'
+export const NOTES_EDITION = '2026-12-08-oral'
+
+const NOTES_BACKUP = 'nutriome-live:notes:prev'
 
 type StoredNotes = NoteDef[] | { edition: string; notes: NoteDef[] }
+
+function notesList(stored: StoredNotes): NoteDef[] {
+  return Array.isArray(stored) ? stored : stored.notes
+}
+
+function mergeNotes(saved: NoteDef[]): NoteDef[] {
+  return DEFAULT_NOTES.map((d) => saved.find((x) => x.id === d.id) ?? d)
+}
+
+function stashPrevious(stored: StoredNotes) {
+  if (!read(NOTES_BACKUP)) write(NOTES_BACKUP, stored)
+}
 
 export function loadNotes(): NoteDef[] {
   const stored = read<StoredNotes>(KEY.notes)
   if (!stored) return DEFAULT_NOTES
-  // Legacy format (plain array): keep edits that are not about a previous EPU
-  const legacy = Array.isArray(stored)
-  const list = legacy ? stored : stored.edition === NOTES_EDITION ? stored.notes : []
-  return DEFAULT_NOTES.map((d) => {
-    const s = list.find((x) => x.id === d.id)
-    if (!s || (legacy && isStaleNote(d.id, s.text))) return d
-    return s
-  })
+  if (Array.isArray(stored) || stored.edition !== NOTES_EDITION) {
+    stashPrevious(stored)
+    return DEFAULT_NOTES
+  }
+  return mergeNotes(stored.notes)
 }
+
 export function saveNotes(notes: NoteDef[]) {
   write(KEY.notes, { edition: NOTES_EDITION, notes })
+}
+
+export function hasPreviousNotes(): boolean {
+  return read(NOTES_BACKUP) !== null
+}
+
+/** Remet les discours d'origine. Les textes actuellement affichés sont mis de côté s'ils diffèrent. */
+export function applyDefaultNotes(current: NoteDef[]): NoteDef[] {
+  const changed = current.some((n) => DEFAULT_NOTES.find((d) => d.id === n.id)?.text !== n.text)
+  if (changed) write(NOTES_BACKUP, { edition: NOTES_EDITION, notes: current })
+  saveNotes(DEFAULT_NOTES)
+  return DEFAULT_NOTES
+}
+
+/** Restaure les textes de l'édition précédente, s'ils ont été mis de côté. */
+export function restorePreviousNotes(): NoteDef[] | null {
+  const prev = read<StoredNotes>(NOTES_BACKUP)
+  if (!prev) return null
+  const merged = mergeNotes(notesList(prev))
+  saveNotes(merged)
+  return merged
 }
 
 /** Screen shown right now (waiting loop is derived from a shared clock, so every window agrees). */

@@ -1,17 +1,19 @@
 /**
  * Discours de la modératrice — privés : affichés uniquement dans /admin, jamais transmis à /live.
  * Syntaxe : **phrase importante** (surlignée) ; indications orales entre crochets :
- * [sourire] [pause] [caméra] [remercier] [respirer] [regarder le chat].
- * Aucun titre, étude, certification ou allégation n'est inventé : seuls les éléments du programme sont cités.
+ * [sourire] [pause] [caméra] [chat] [parole] [remercier] [respirer].
+ * Les réponses scientifiques appartiennent au conférencier : aucun conseil médical n’est rédigé ici.
  */
 import type { ScreenId } from './eventConfig'
+
+export type NoteGroup = 'screen' | 'live' | 'backup' | 'questions'
 
 export interface NoteDef {
   id: string
   label: string
   /** Screen this speech accompanies (followed automatically) */
   screen?: ScreenId
-  group: 'screen' | 'backup' | 'questions'
+  group: NoteGroup
   text: string
 }
 
@@ -22,119 +24,117 @@ export const DEFAULT_NOTES: NoteDef[] = [
     group: 'screen',
     label: 'Mot de bienvenue',
     text: `[sourire] [caméra]
-Bonsoir à toutes et à tous, et **bienvenue à cet EPU scientifique de Nutriome Labs.**
+
+Bonsoir à toutes et à tous !
+
+C'est avec un réel plaisir que je vous retrouve ce soir pour un nouveau rendez-vous scientifique de Nutriome Labs.
+
+Je tiens tout d'abord à vous remercier d'être parmi nous, malgré vos journées professionnelles souvent bien chargées.
+
+Je suis particulièrement heureuse de retrouver les professionnels de santé qui nous accompagnent depuis nos premières rencontres, mais également d'accueillir celles et ceux qui nous rejoignent pour la première fois.
 
 [pause]
-Avant tout, merci. Merci d'avoir choisi de nous consacrer votre soirée, après des journées que l'on sait bien remplies. **Votre présence nous touche, sincèrement.**
 
-Je salue chaleureusement celles et ceux qui nous suivent depuis nos premières rencontres. [sourire]
-Et j'adresse **une bienvenue toute particulière aux médecins et aux professionnels de santé qui nous rejoignent pour la première fois ce soir.** Nous sommes très heureux de vous compter parmi nous.
+Soyez les bienvenus !
 
-[pause]
-Je vous invite d'ailleurs à vous présenter dans le chat : votre spécialité et votre ville. [regarder le chat]
-C'est toujours un plaisir de savoir qui est avec nous.`,
+N'hésitez pas à nous indiquer votre spécialité et votre ville dans le chat.
+
+Nous serons ravis de faire votre connaissance.`,
   },
   {
     id: 'about',
     screen: 'about',
     group: 'screen',
     label: 'Qui sommes-nous ?',
-    text: `[caméra]
-Pour celles et ceux qui nous découvrent, quelques mots sur nous.
+    text: `Pour celles et ceux qui découvrent Nutriome Labs ce soir, permettez-moi de vous présenter brièvement notre laboratoire.
 
-**Nutriome Labs est un laboratoire tunisien, spécialisé dans les compléments alimentaires.**
-Nous développons des solutions en micronutrition, et nous avons à cœur d'accompagner scientifiquement les professionnels de santé.
+**Nutriome Labs** est un laboratoire tunisien spécialisé dans le développement de compléments alimentaires, avec une démarche axée sur la qualité, la rigueur scientifique et l'innovation.
 
-[pause]
-Ce qui nous guide au quotidien tient en quelques mots : **la rigueur scientifique, l'innovation, la qualité**, et surtout **la collaboration avec vous**, professionnels de santé.`,
+Notre ambition est de proposer des solutions de micronutrition adaptées aux besoins de la pratique quotidienne des professionnels de santé.`,
   },
   {
     id: 'vision',
     screen: 'vision',
     group: 'screen',
     label: 'Mission et vision',
-    text: `Notre mission, nous la résumons en trois verbes.
+    text: `Chez Nutriome Labs, notre ambition va au-delà du développement de compléments alimentaires.
 
-**Innover** : développer des formulations qui répondent à de vrais besoins nutritionnels.
-[pause]
-**Accompagner** : mettre à votre disposition des informations et des ressources scientifiques claires.
-[pause]
-**Partager** : favoriser la formation continue et les échanges entre professionnels.
+Nous souhaitons également contribuer au partage des connaissances scientifiques et accompagner les professionnels de santé dans une meilleure compréhension des approches nutritionnelles.
 
-[sourire]
-Et c'est exactement le sens de la soirée de ce soir.`,
+C'est précisément dans cet esprit que nous organisons nos rencontres scientifiques.`,
   },
   {
     id: 'collaborate',
     screen: 'collaborate',
     group: 'screen',
     label: 'Relation avec les professionnels de santé',
-    text: `[caméra]
-Pour nous, la relation avec les professionnels de santé ne se limite pas à un produit.
+    text: `Nous accordons une importance particulière à la proximité avec les professionnels de santé.
 
-**C'est d'abord une relation d'écoute et de confiance.**
-Vos retours de terrain, vos questions, vos expériences : c'est ce qui nous fait avancer.
+Vos retours d'expérience, vos observations et vos interrogations sont essentiels pour mieux comprendre les besoins du terrain.
 
-[pause]
-Nous sommes ouverts à **de nouvelles collaborations**, et vous pouvez nous contacter à tout moment : le QR code à l'écran vous donne nos coordonnées.
-
-[sourire]
-Ensemble, faisons avancer une micronutrition fondée sur la science, l'écoute et le partage.`,
+À travers ces rencontres, nous souhaitons construire une véritable relation de confiance, favoriser le dialogue scientifique et développer des collaborations durables.`,
   },
   {
     id: 'academy',
     screen: 'academy',
     group: 'screen',
     label: 'Nutriome Academy',
-    text: `Au-delà des produits, nous avons voulu créer un véritable espace d'échange : **Nutriome Academy.**
+    text: `Dans cette même dynamique, nous avons également développé **Nutriome Academy**, un espace dédié aux professionnels de santé.
 
-C'est un espace dédié aux professionnels de santé : des EPU comme celui de ce soir, des masterclasses, des conférences avec des experts, des replays des interventions.
+L'objectif est de prolonger nos échanges au-delà de ces rencontres, en vous donnant accès à des conférences, des replays et des ressources scientifiques.
 
-[pause]
-**Pour accéder aux formations, scannez le QR code à l'écran**, ou rendez-vous sur **www.nutriome.tn/academy**.`,
+Nous souhaitons en faire un véritable espace de partage, d'apprentissage et de collaboration.
+
+Nous serons très heureux de vous y retrouver prochainement.`,
   },
   {
     id: 'theme',
     screen: 'theme',
     group: 'screen',
     label: 'Thématique scientifique',
-    text: `[respirer]
-J'en viens maintenant au cœur de notre soirée.
+    text: `En cette période hivernale, les infections respiratoires saisonnières occupent une place importante dans la pratique quotidienne des professionnels de santé.
 
-Le thème de ce soir : **« Immunité et infections respiratoires hivernales : prévention et place de la micronutrition. »**
+La question de l'immunité, de la prévention et de la place de la micronutrition suscite également un intérêt croissant.
+
+C'est dans ce contexte que nous avons choisi de consacrer notre rencontre de ce soir à une thématique particulièrement pertinente :
 
 [pause]
-C'est une thématique saisonnière, suffisamment large pour toucher plusieurs spécialités, et pour permettre une discussion scientifique nuancée.
-Vous la rencontrez au quotidien en consultation et à l'officine. Nous avons la chance de l'aborder ce soir avec un expert.`,
+
+**« Immunité et infections respiratoires hivernales : prévention et place de la micronutrition ».**
+
+Nous aurons l'occasion d'explorer les données scientifiques disponibles, mais également d'échanger autour de leurs implications dans la pratique quotidienne.`,
   },
   {
     id: 'program',
     screen: 'program',
     group: 'screen',
     label: 'Programme de la soirée',
-    text: `Voici comment va se dérouler notre soirée.
+    text: `Pour vous présenter brièvement le déroulement de notre soirée, nous commencerons par une première intervention scientifique du **Dr Amin Gasmi**.
 
-**Le Dr Amin Gasmi ouvrira la partie scientifique.**
-Ensuite, **Malek Nabli vous présentera brièvement trois compléments alimentaires Nutriome Labs** — BioGrippal, BioD3K2 et Bio3Mag — en lien avec la thématique.
-Le Dr Gasmi reprendra alors la parole pour la suite de son intervention.
+Nous retrouverons ensuite notre collègue **Malek** pour une présentation consacrée à notre gamme.
 
-[pause]
-Nous terminerons par **un temps de questions-réponses.**
-N'hésitez pas à écrire vos questions dans le chat tout au long de la soirée : nous les garderons pour la fin. [regarder le chat]`,
+Le Dr Amin reprendra par la suite son intervention, avant de terminer par un temps d'échange et de questions-réponses.
+
+Je vous invite donc à noter vos questions au fur et à mesure de la conférence.
+
+Nous serons ravis de les aborder ensemble.`,
   },
   {
     id: 'speaker',
     screen: 'speaker',
     group: 'screen',
     label: 'Présentation du Dr Amin Gasmi',
-    text: `[sourire] [caméra]
-J'ai maintenant le grand plaisir d'accueillir notre conférencier de ce soir : **le Dr Amin Gasmi, conférencier international.**
+    text: `Pour aborder cette thématique, nous avons le plaisir de retrouver le **Dr Amin Gasmi**, conférencier international.
 
-[remercier]
-Docteur, **merci de tout cœur d'avoir accepté notre invitation**, et de prendre le temps de partager votre expertise avec nous.
+Dr Amin, merci d'avoir accepté une nouvelle fois notre invitation et de nous accompagner dans cette démarche de partage scientifique.
 
-[pause]
-**Docteur Gasmi, nous vous donnons la parole.**`,
+C'est toujours un plaisir de vous recevoir et de bénéficier de votre expertise.
+
+[sourire] [caméra] [parole]
+
+Sans plus tarder, je vous laisse la parole.
+
+À vous, Dr Amin !`,
   },
   {
     id: 'malek',
@@ -142,27 +142,24 @@ Docteur, **merci de tout cœur d'avoir accepté notre invitation**, et de prendr
     group: 'screen',
     label: 'Transition vers Malek',
     text: `[remercier]
-**Merci beaucoup Docteur** pour cette première partie, très riche.
 
-[pause]
-De la science à la micronutrition : je vais maintenant laisser la parole à **Malek Nabli**, qui va vous présenter **trois compléments alimentaires Nutriome Labs** — **BioGrippal, BioD3K2 et Bio3Mag** — en lien avec l'immunité et la micronutrition.
+Merci beaucoup, Dr Amin, pour cette première partie particulièrement enrichissante.
 
-Malek, à vous. [sourire]
+Avant de poursuivre notre conférence, je vous propose de retrouver notre collègue **Malek**, qui va nous présenter brièvement notre gamme et notre démarche de formulation.
 
-(Après l'écran : cliquer sur « Présentation produits ».)`,
+[parole]
+
+Malek, je te laisse la parole.`,
   },
   {
     id: 'presentation',
     group: 'screen',
-    label: 'Pendant la présentation produits',
-    text: `(Malek présente BioGrippal, puis BioD3K2, puis Bio3Mag. Durée visée : environ 10 minutes.)
+    label: 'Pendant la présentation des produits',
+    text: `Pour celles et ceux qui viennent de nous rejoindre, soyez les bienvenus à cette rencontre scientifique de Nutriome Labs.
 
-[regarder le chat]
-– Noter les questions sur les produits : elles seront lues pendant les questions-réponses.
-– Si Malek le demande, passer les diapositives depuis la régie (← → ou les boutons « Diapo »).
-– À la dernière diapositive (Contact) : cliquer sur « Reprendre la conférence ».
+N'hésitez pas à partager vos éventuelles questions concernant nos formulations dans le chat.
 
-(Si le temps presse, prévenir Malek discrètement dans le chat privé.)`,
+Notre équipe reste également à votre disposition pour tout complément d'information.`,
   },
   {
     id: 'resume',
@@ -170,127 +167,237 @@ Malek, à vous. [sourire]
     group: 'screen',
     label: 'Reprise de la conférence',
     text: `[remercier]
-**Merci Malek** pour cette présentation.
 
-[pause]
-Nous reprenons maintenant le fil de la conférence scientifique.
-**Docteur Gasmi, la parole est à nouveau à vous.**`,
+Merci beaucoup, Malek, pour cette présentation.
+
+Nous allons maintenant poursuivre notre rencontre scientifique et retrouver le Dr Amin pour la deuxième partie de son intervention.
+
+[parole]
+
+Dr Amin, à vous la parole.`,
   },
   {
     id: 'qa',
     screen: 'qa',
     group: 'screen',
     label: 'Questions-réponses',
-    text: `[remercier] [sourire]
-**Merci Docteur** pour cette intervention passionnante.
+    text: `[remercier]
 
-Place maintenant aux échanges.
-**Vos questions, vos expériences et vos réflexions enrichissent cette rencontre.**
+Un grand merci, Dr Amin, pour cette intervention, pour la qualité de votre présentation et pour la richesse des connaissances que vous avez partagées avec nous ce soir.
 
-[pause]
-Vous pouvez écrire dans le chat, ou lever la main sur Zoom : nous vous donnerons la parole. [regarder le chat]
+[pause] [sourire]
 
-(Lire les questions en citant le prénom et la spécialité. Si le chat est calme : voir « Questions préparées ».)`,
+Nous arrivons maintenant à un moment particulièrement important de notre rencontre : celui des échanges.
+
+Chers docteurs, nous aimerions vous entendre, connaître vos interrogations, vos expériences cliniques et vos réflexions autour de cette thématique.
+
+Vous pouvez écrire vos questions dans le chat ou lever la main pour intervenir directement.
+
+[chat]
+
+**La parole est à vous !**`,
   },
   {
     id: 'thanks',
     screen: 'thanks',
     group: 'screen',
     label: 'Remerciements',
-    text: `[respirer] [caméra]
-Nous arrivons à la fin de notre rencontre.
+    text: `Nous arrivons au terme de notre rencontre scientifique.
 
-[remercier]
-**Un immense merci au Dr Amin Gasmi**, pour la qualité de son intervention et la générosité de ses réponses.
-Merci à **Malek Nabli** pour sa présentation.
+Au nom de toute l'équipe Nutriome Labs, je tiens à remercier chaleureusement le **Dr Amin Gasmi** pour sa disponibilité, son expertise et la qualité de son intervention.
 
-[pause]
-Et surtout, **merci à vous tous**, professionnels de santé, pour votre présence, votre attention et la richesse de vos questions.
-À celles et ceux qui nous ont rejoints pour la première fois : **nous espérons vous retrouver très vite.** [sourire]`,
+Merci également à **Malek**, à toute notre équipe et, bien évidemment, à vous, chers médecins et professionnels de santé.
+
+Votre présence, votre participation et la richesse de vos échanges donnent tout leur sens à ces rencontres.
+
+Nous espérons que cette soirée vous aura apporté des éléments utiles à votre pratique quotidienne.`,
   },
   {
     id: 'next',
     screen: 'next',
     group: 'screen',
     label: 'Prochain rendez-vous',
-    text: `Avant de nous quitter : **les dates des prochaines rencontres seront communiquées sur www.nutriome.tn.**
+    text: `Nous serons très heureux de vous retrouver prochainement pour de nouvelles rencontres scientifiques.
 
-[pause]
-Retrouvez toutes nos rencontres et nos formations sur **Nutriome Academy** : scannez le QR code à l'écran, ou rendez-vous sur www.nutriome.tn/academy.
+D'ici là, restez connectés avec Nutriome Labs et Nutriome Academy pour découvrir nos prochaines initiatives.
+
+Encore une fois, merci pour votre confiance et votre fidélité.
 
 [sourire] [caméra]
-Merci encore, et **excellente soirée à toutes et à tous.**`,
+
+Je vous souhaite à toutes et à tous une excellente soirée.
+
+Prenez soin de vous et à très bientôt !`,
   },
   {
     id: 'range',
     screen: 'range',
     group: 'screen',
     label: 'Notre gamme',
-    text: `(Écran de la boucle d'attente.)
-Si besoin : « Vous découvrez à l'écran notre gamme de compléments alimentaires. Toutes les informations sont disponibles sur www.nutriome.tn. »`,
+    text: `(Écran de la boucle d'attente — à dire seulement si besoin.)
+
+Vous découvrez à l'écran notre gamme de compléments alimentaires.
+
+Toutes les informations sont disponibles sur www.nutriome.tn.`,
   },
   {
     id: 'newcomers',
     screen: 'newcomers',
     group: 'screen',
     label: 'Présentez-vous dans le chat',
-    text: `[regarder le chat] [sourire]
-« N'hésitez pas à vous présenter dans le chat : votre spécialité et votre ville. Bienvenue à chacun d'entre vous ! »
+    text: `[chat] [sourire]
 
-(Saluer quelques participants par leur prénom et leur ville.)`,
+N'hésitez pas à vous présenter dans le chat : votre spécialité et votre ville.
+
+Bienvenue à chacun d'entre vous !`,
   },
   {
     id: 'break',
     screen: 'break',
     group: 'screen',
     label: 'Courte pause',
-    text: `« Nous faisons une courte pause, nous reprenons dans quelques instants. Merci de rester avec nous. » [sourire]`,
+    text: `Nous allons observer une très courte pause avant de poursuivre notre conférence.
+
+Restez avec nous, nous revenons dans quelques instants.`,
   },
+
+  // ── Modération en direct (n’ouvre pas d’écran /live) ──────────────
+  {
+    id: 'live-welcome',
+    group: 'live',
+    label: 'Accueillir les nouveaux',
+    text: `Bienvenue à celles et ceux qui viennent de nous rejoindre.
+
+Nous sommes très heureux de vous compter parmi nous.`,
+  },
+  {
+    id: 'live-invite',
+    group: 'live',
+    label: 'Inviter à intervenir',
+    text: `N'hésitez surtout pas à prendre la parole.
+
+Ce moment d'échange vous est entièrement consacré.`,
+  },
+  {
+    id: 'live-chat-q',
+    group: 'live',
+    label: 'Question du chat',
+    text: `Nous avons une question très intéressante qui vient de nous parvenir dans le chat.`,
+  },
+  {
+    id: 'live-floor',
+    group: 'live',
+    label: 'Donner la parole',
+    text: `[parole]
+
+Bonsoir Docteur, merci pour votre participation.
+
+Nous vous écoutons.`,
+  },
+  {
+    id: 'live-ask-amin',
+    group: 'live',
+    label: 'Solliciter Dr Amin',
+    text: `Dr Amin, quel est votre éclairage sur cette question ?`,
+  },
+  {
+    id: 'live-valorize',
+    group: 'live',
+    label: 'Valoriser une intervention',
+    text: `Merci beaucoup, Docteur, pour ce partage d'expérience et pour la pertinence de votre intervention.`,
+  },
+  {
+    id: 'live-relaunch',
+    group: 'live',
+    label: 'Relancer la discussion',
+    text: `Y a-t-il d'autres questions, remarques ou retours d'expérience que vous souhaiteriez partager avec nous ?`,
+  },
+  {
+    id: 'live-silence',
+    group: 'live',
+    label: 'En cas de silence',
+    text: `En attendant vos questions, permettez-moi d'aborder un point qui pourrait intéresser plusieurs d'entre vous.`,
+  },
+  {
+    id: 'live-last',
+    group: 'live',
+    label: 'Dernière question',
+    text: `Le temps passe malheureusement très vite.
+
+Nous allons prendre une dernière question avant de clôturer notre rencontre.`,
+  },
+  {
+    id: 'live-thanks-amin',
+    group: 'live',
+    label: 'Remercier après une réponse',
+    text: `Merci beaucoup, Dr Amin, pour ces précisions et cet éclairage.`,
+  },
+
+  // ── Secours ───────────────────────────────────────────────────────
   {
     id: 'backup-delay',
     group: 'backup',
-    label: 'Secours : retard du conférencier',
-    text: `[sourire] [caméra]
-« Merci de votre patience. **Nous attendons encore quelques participants et notre conférencier**, nous commençons dans quelques instants.
+    label: 'Retard du conférencier',
+    text: `[sourire]
 
-En attendant, je vous invite à vous présenter dans le chat : votre spécialité et votre ville. »
+Nous allons patienter encore quelques instants avant de commencer notre intervention scientifique.
 
-(Afficher « Présentez-vous dans le chat » ou relancer la boucle d'attente. Prévenir Malek qu'il peut passer en premier si le retard dépasse 10 minutes.)`,
+En attendant, je vous invite à vous présenter dans le chat en indiquant votre spécialité et votre ville.
+
+Merci pour votre patience et votre compréhension.`,
   },
   {
     id: 'backup-tech',
     group: 'backup',
-    label: 'Secours : problème technique',
-    text: `[respirer] [sourire]
-« Nous rencontrons **un petit souci technique**, merci de rester avec nous, nous revenons très vite. »
+    label: 'Problème technique',
+    text: `Nous rencontrons actuellement un petit souci technique.
 
-Réflexes :
-– Appuyer sur B (écran noir) si l'image pose problème.
-– Son coupé : vérifier le micro dans Zoom, demander au chat « Est-ce que vous m'entendez ? ».
-– Partage d'écran perdu : repartager la fenêtre /live (F pour le plein écran).
-– Connexion du conférencier coupée : afficher « Courte pause » et le rappeler.`,
+Notre équipe est en train d'intervenir afin de rétablir la situation dans les meilleures conditions.
+
+Nous vous remercions pour votre patience et restons avec vous.`,
   },
   {
     id: 'backup-time',
     group: 'backup',
-    label: 'Secours : temps dépassé',
-    text: `[sourire]
-« Le temps passe vite en si bonne compagnie ! Nous allons prendre **deux dernières questions**, puis nous conclurons. Les questions restantes pourront nous être envoyées par e-mail à nutriome.labs@gmail.com, nous les transmettrons au Dr Gasmi. »`,
+    label: 'Temps dépassé',
+    text: `Nos échanges sont particulièrement enrichissants ce soir.
+
+Afin de respecter au mieux le temps de chacun, nous allons progressivement nous approcher de la clôture de notre rencontre.`,
   },
+
+  // ── Questions (modératrice seule — pas de réponses médicales) ─────
   {
     id: 'questions',
     group: 'questions',
     label: 'Questions préparées',
-    text: `Pour lancer la discussion si le chat est calme :
+    text: `(Si le chat est calme. Les réponses appartiennent au Dr Amin — ne pas y répondre à sa place.)
 
-1. « Docteur, en pratique, **comment abordez-vous la prévention des infections respiratoires hivernales** du côté de la micronutrition ? »
 [pause]
-2. « Quelle place donnez-vous à la **vitamine D et au zinc**, au regard des données disponibles, dans le fonctionnement du système immunitaire ? »
+
+Quels sont les principaux facteurs nutritionnels susceptibles d'influencer le fonctionnement du système immunitaire ?
+
 [pause]
-3. « Au comptoir, **quels signes doivent amener le pharmacien à orienter vers un médecin** plutôt que de conseiller un complément ? »
+
+Quelle place peut occuper la micronutrition dans une stratégie globale de prévention des infections respiratoires saisonnières ?
+
 [pause]
-4. « Comment distinguer, avec le patient, **un complément alimentaire d'un médicament** dans ce contexte hivernal ? »
+
+Quelles sont les données scientifiques actuellement disponibles concernant la vitamine D et les infections respiratoires ?
+
 [pause]
-5. « Quels sont, selon vous, **les points sur lesquels la recherche doit encore progresser** concernant immunité et micronutrition ? »`,
+
+Comment évaluer la pertinence d'une supplémentation en fonction du profil du patient ?
+
+[pause]
+
+Quelles précautions faut-il prendre chez les patients présentant des pathologies chroniques ou suivant plusieurs traitements ?
+
+[pause]
+
+Comment distinguer les résultats scientifiquement démontrés des hypothèses et des promesses commerciales ?
+
+[pause]
+
+Quelles recommandations pratiques peut-on retenir pour accompagner les patients pendant la période hivernale ?`,
   },
 ]
