@@ -48,6 +48,7 @@ export const INGREDIENT_VISUALS: Record<string, IngredientVisual> = {
   'Vitamine B2': { kind: 'monogram', label: 'B2' },
   'Vitamine B3': { kind: 'monogram', label: 'B3' },
   'Vitamine B5': { kind: 'monogram', label: 'B5' },
+  'Vitamine B9': { kind: 'monogram', label: 'B9' },
   'Vitamine B12': { kind: 'monogram', label: 'B12' },
   // BioBerberine+
   'Berbérine': { kind: 'structure', src: berberineImg, alt: { fr: 'Structure de la berbérine', en: 'Berberine structure' }, pubchemCid: 2353 },
@@ -106,5 +107,6 @@ export const INGREDIENT_VISUALS: Record<string, IngredientVisual> = {
 }
 
 export function visualFor(name: L): IngredientVisual | undefined {
-  return INGREDIENT_VISUALS[name.fr]
+  // "Vitamine B1 (thiamine)" falls back to the "Vitamine B1" visual
+  return INGREDIENT_VISUALS[name.fr] ?? INGREDIENT_VISUALS[name.fr.replace(/\s*\(.*\)\s*$/, '')]
 }

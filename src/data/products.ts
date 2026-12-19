@@ -1,7 +1,8 @@
 import type { L, Product } from './types'
 
 import bio3magImg from '../assets/products/bio3mag.jpg'
-import bioQ10Img from '../assets/products/bio-q10-plus-30.jpg'
+import bioQ10Img from '../assets/products/bio-q10-plus-2026.jpg'
+import bioQ10Img3d from '../assets/products/bio-q10-plus-2026-3d.webp'
 import berberineImg from '../assets/products/bio-berberine-plus.jpg'
 import biodigestImg from '../assets/products/biodigest.jpg'
 import d3k2Img from '../assets/products/bio-d3k2-plus.jpg'
@@ -244,103 +245,111 @@ export const products: Product[] = [
   },
 
   // ─────────────────────────────────────────────────────────────── BIOQ10+
-  // Source: BioQ10+ 30-capsule pack (photos supplied 03/11/2026) — "Composition (par une gélule)".
+  // Source: new BioQ10+ A5 flyer and pack supplied 19/12/2026 (per capsule). Vitamin B12 is now declared.
   {
     id: 'bioq10',
     slug: 'coenzyme-q10',
     aliases: ['bioq10', 'bio-q10'],
     name: 'BioQ10+',
-    category: { fr: 'Cardiovasculaire', en: 'Cardiovascular' },
+    category: { fr: 'Énergie & vitalité', en: 'Energy & vitality' },
     tagline: {
-      fr: 'Cœur, foie & stress oxydatif',
-      en: 'Heart, liver & oxidative stress',
+      fr: 'L’énergie, au cœur de vos cellules',
+      en: 'Energy, at the heart of your cells',
     },
     positioning: {
-      fr: 'Soutient la santé cardiovasculaire et hépatique tout en protégeant les cellules du stress oxydatif : coenzyme Q10 100 mg, levure de riz rouge et cinq vitamines B.',
-      en: 'Supports cardiovascular and liver health while protecting cells from oxidative stress: coenzyme Q10 100 mg, red yeast rice and five B vitamins.',
+      fr: 'Votre allié pour l’énergie cellulaire et la vitalité : coenzyme Q10 200 mg et vitamines B, dont la B9 bioactive (5-MTHF) et la B12.',
+      en: 'Your ally for cellular energy and vitality: coenzyme Q10 200 mg and B vitamins, including bioactive B9 (5-MTHF) and B12.',
     },
     description: {
-      fr: 'Coenzyme Q10 100 mg, vitamines B1, B2, B3, B5, B12 et levure de riz rouge — par gélule.',
-      en: 'Coenzyme Q10 100 mg, vitamins B1, B2, B3, B5, B12 and red yeast rice — per capsule.',
+      fr: 'Coenzyme Q10 200 mg, vitamines B1, B2, B3, B5, B9 (5-MTHF) et B12 — par gélule.',
+      en: 'Coenzyme Q10 200 mg, vitamins B1, B2, B3, B5, B9 (5-MTHF) and B12 — per capsule.',
     },
     image: bioQ10Img,
-    imageAspect: 1000 / 769,
-    accent: '#b8862b',
-    accentSoft: '#f6eedb',
+    image3d: bioQ10Img3d,
+    imageAspect: 1600 / 1000,
+    accent: '#5b2e86',
+    accentSoft: '#f1ebf7',
     doseBasis: { fr: 'Pour 1 gélule', en: 'Per capsule' },
     ingredients: [
       {
         name: { fr: 'Coenzyme Q10', en: 'Coenzyme Q10' },
-        quantity: 100,
+        quantity: 200,
         unit: 'mg',
-        detail: { fr: 'ubiquinone', en: 'ubiquinone' },
-        role: { fr: 'Énergie cellulaire et protection antioxydante', en: 'Cellular energy and antioxidant protection' },
+        role: { fr: 'Énergie cellulaire, antioxydant', en: 'Cellular energy, antioxidant' },
         status: 'verified',
       },
       {
-        name: { fr: 'Levure de riz rouge', en: 'Red yeast rice' },
-        quantity: 100,
-        unit: 'mg',
-        detail: { fr: 'Teneur en monacolines à déclarer', en: 'Monacolin content to be declared' },
-        role: { fr: 'Soutien de la régulation des lipides sanguins', en: 'Supports blood lipid regulation' },
-        status: 'verified',
-      },
-      {
-        name: { fr: 'Vitamine B3', en: 'Vitamin B3' },
-        quantity: 54,
-        unit: 'mg',
-        nrvKey: 'B3',
-        detail: { fr: 'Forme (nicotinamide ?) à préciser', en: 'Form (nicotinamide?) to be specified' },
-        role: { fr: 'Métabolisme énergétique, réduction de la fatigue', en: 'Energy metabolism, reduction of tiredness' },
-        status: 'verified',
-      },
-      {
-        name: { fr: 'Vitamine B5', en: 'Vitamin B5' },
-        quantity: 18,
-        unit: 'mg',
-        nrvKey: 'B5',
-        role: { fr: 'Métabolisme énergétique, réduction de la fatigue', en: 'Energy metabolism, reduction of tiredness' },
-        status: 'verified',
-      },
-      {
-        name: { fr: 'Vitamine B2', en: 'Vitamin B2' },
-        quantity: 4.8,
-        unit: 'mg',
-        nrvKey: 'B2',
-        role: { fr: 'Protection des cellules contre le stress oxydatif', en: 'Protection of cells from oxidative stress' },
-        status: 'verified',
-      },
-      {
-        name: { fr: 'Vitamine B1', en: 'Vitamin B1' },
+        name: { fr: 'Vitamine B1 (thiamine)', en: 'Vitamin B1 (thiamine)' },
         quantity: 4.2,
         unit: 'mg',
         nrvKey: 'B1',
-        role: { fr: 'Métabolisme énergétique, fonction cardiaque normale', en: 'Energy metabolism, normal heart function' },
+        role: { fr: 'Énergie, fonction cardiaque', en: 'Energy, heart function' },
         status: 'verified',
       },
       {
-        name: { fr: 'Vitamine B12', en: 'Vitamin B12' },
-        quantity: 0.1,
+        name: { fr: 'Vitamine B2 (riboflavine)', en: 'Vitamin B2 (riboflavin)' },
+        quantity: 4.8,
         unit: 'mg',
+        nrvKey: 'B2',
+        role: { fr: 'Protection contre le stress oxydatif', en: 'Protection from oxidative stress' },
+        status: 'verified',
+      },
+      {
+        name: { fr: 'Vitamine B3 (nicotinamide)', en: 'Vitamin B3 (nicotinamide)' },
+        quantity: 54,
+        unit: 'mg',
+        nrvKey: 'B3',
+        role: { fr: 'Énergie, réduction de la fatigue', en: 'Energy, reduced tiredness' },
+        status: 'verified',
+      },
+      {
+        name: { fr: 'Vitamine B5 (ac. pantothénique)', en: 'Vitamin B5 (pantothenic acid)' },
+        quantity: 18,
+        unit: 'mg',
+        nrvKey: 'B5',
+        role: { fr: 'Énergie, réduction de la fatigue', en: 'Energy, reduced tiredness' },
+        status: 'verified',
+      },
+      {
+        name: { fr: 'Vitamine B9 (5-MTHF*)', en: 'Vitamin B9 (5-MTHF*)' },
+        quantity: 400,
+        unit: 'µg',
+        nrvKey: 'B9',
+        role: { fr: 'Forme bioactive : homocystéine', en: 'Bioactive form: homocysteine' },
+        status: 'verified',
+      },
+      {
+        name: { fr: 'Vitamine B12 (hydroxocobalamine)', en: 'Vitamin B12 (hydroxocobalamin)' },
+        quantity: 100,
+        unit: 'µg',
         nrvKey: 'B12',
-        role: { fr: 'Métabolisme normal de l’homocystéine', en: 'Normal homocysteine metabolism' },
+        role: { fr: 'Homocystéine, réduction de la fatigue', en: 'Homocysteine, reduced tiredness' },
         status: 'verified',
       },
     ],
     excipients: {
-      fr: 'Excipients : cellulose, silice colloïdale, stéarate de magnésium.',
-      en: 'Excipients: cellulose, colloidal silica, magnesium stearate.',
+      fr: 'Autres composants : cellulose microcristalline, stéarate de magnésium. *L-5-méthyltétrahydrofolate calcique.',
+      en: 'Other ingredients: microcrystalline cellulose, magnesium stearate. *Calcium L-5-methyltetrahydrofolate.',
     },
     indications: [
-      { fr: 'Dyslipidémie mixte', en: 'Mixed dyslipidaemia' },
+      { fr: 'Fatigue, baisse d’énergie et de vitalité', en: 'Tiredness, low energy and vitality', icon: 'energy' },
       {
-        fr: 'En association aux statines : compenser l’épuisement en coenzyme Q10',
-        en: 'Alongside statin therapy: offsetting statin-induced coenzyme Q10 depletion',
+        fr: 'En complément d’un traitement par statines',
+        en: 'Alongside statin therapy',
+        note: { fr: 'qui diminuent la CoQ10 de l’organisme', en: 'which lowers the body’s CoQ10' },
+        icon: 'medication',
       },
-      { fr: 'Risque thromboembolique et cardiovasculaire élevé', en: 'High thromboembolic and cardiovascular risk' },
       {
-        fr: 'Diabète, en prévention — lorsque les statines ne sont pas indiquées',
-        en: 'Diabetes, preventively — when statins are not indicated',
+        fr: 'Homocystéine élevée',
+        en: 'Raised homocysteine',
+        note: { fr: 'maintien d’un métabolisme normal', en: 'maintenance of normal metabolism' },
+        icon: 'heart',
+      },
+      {
+        fr: 'Seniors & sportifs',
+        en: 'Older adults & athletes',
+        note: { fr: 'baisse naturelle de la CoQ10 avec l’âge et l’effort', en: 'CoQ10 naturally declines with age and exertion' },
+        icon: 'active',
       },
     ],
     mechanisms: [
@@ -363,10 +372,10 @@ export const products: Product[] = [
         refs: ['bentinger-2007'],
       },
       {
-        title: { fr: 'Voie du mévalonate', en: 'Mevalonate pathway' },
+        title: { fr: 'Statines & CoQ10', en: 'Statins & CoQ10' },
         body: {
-          fr: 'La CoQ10 est synthétisée par la voie du mévalonate, celle qu’inhibent les statines et la monacoline K de la levure de riz rouge. Les données sur la CoQ10 dans les myalgies sous statines restent hétérogènes.',
-          en: 'CoQ10 is synthesised via the mevalonate pathway, which is inhibited by statins and by monacolin K from red yeast rice. Data on CoQ10 in statin-associated myalgia remain heterogeneous.',
+          fr: 'La CoQ10 est synthétisée par la voie du mévalonate, celle qu’inhibent les statines. Les données sur la CoQ10 dans les myalgies sous statines restent hétérogènes.',
+          en: 'CoQ10 is synthesised via the mevalonate pathway, which statins inhibit. Data on CoQ10 in statin-associated myalgia remain heterogeneous.',
         },
         evidence: 'human-studies',
         refs: ['marcoff-2007', 'qu-2018'],
@@ -374,8 +383,8 @@ export const products: Product[] = [
       {
         title: { fr: 'Vitamines B & métabolisme', en: 'B vitamins & metabolism' },
         body: {
-          fr: 'Les vitamines B1, B2, B3, B5 et B12 contribuent à un métabolisme énergétique normal. B2, B3, B5 et B12 contribuent à réduire la fatigue.',
-          en: 'Vitamins B1, B2, B3, B5 and B12 contribute to normal energy-yielding metabolism. B2, B3, B5 and B12 contribute to the reduction of tiredness and fatigue.',
+          fr: 'Les vitamines B1, B2, B3, B5 et B12 contribuent à un métabolisme énergétique normal. B2, B3, B5, B12 et les folates contribuent à réduire la fatigue.',
+          en: 'Vitamins B1, B2, B3, B5 and B12 contribute to normal energy-yielding metabolism. B2, B3, B5, B12 and folate contribute to the reduction of tiredness and fatigue.',
         },
         evidence: 'authorized-claim',
         refs: ['eu-432-2012'],
@@ -383,8 +392,8 @@ export const products: Product[] = [
       {
         title: { fr: 'Homocystéine', en: 'Homocysteine' },
         body: {
-          fr: 'La vitamine B12 contribue au métabolisme normal de l’homocystéine — 0,1 mg par gélule, soit 4 000 % des VNR.',
-          en: 'Vitamin B12 contributes to normal homocysteine metabolism — 0.1 mg per capsule, i.e. 4,000% of the NRV.',
+          fr: 'Les folates et la vitamine B12 contribuent au métabolisme normal de l’homocystéine — 400 µg de 5-MTHF (200 % des VNR) et 100 µg de B12 par gélule.',
+          en: 'Folate and vitamin B12 contribute to normal homocysteine metabolism — 400 µg of 5-MTHF (200% of the NRV) and 100 µg of B12 per capsule.',
         },
         evidence: 'authorized-claim',
         refs: ['eu-432-2012', 'eu-1169-2011'],
@@ -393,38 +402,28 @@ export const products: Product[] = [
     diagram: 'electron-transport',
     differentiators: [
       {
-        fr: '100 mg de coenzyme Q10 dans une seule gélule.',
-        en: '100 mg of coenzyme Q10 in a single capsule.',
+        fr: '200 mg de coenzyme Q10 dans une seule gélule.',
+        en: '200 mg of coenzyme Q10 in a single capsule.',
       },
       {
-        fr: 'Cinq vitamines du groupe B dosées de 300 % à 4 000 % des VNR par gélule.',
-        en: 'Five B vitamins at 300% to 4,000% of the NRV per capsule.',
+        fr: 'Vitamine B9 sous forme active (5-MTHF), directement utilisable par l’organisme.',
+        en: 'Vitamin B9 in its active form (5-MTHF), directly usable by the body.',
       },
       {
-        fr: 'CoQ10, vitamines B et levure de riz rouge réunies : une seule gélule au lieu de plusieurs produits.',
-        en: 'CoQ10, B vitamins and red yeast rice together: one capsule instead of several products.',
+        fr: 'CoQ10 et vitamines B réunies : une seule gélule au lieu de plusieurs produits.',
+        en: 'CoQ10 and B vitamins together: one capsule instead of several products.',
       },
       {
-        fr: 'Fabriqué en Tunisie par Medicka Lab (Beni Khalled, Nabeul).',
-        en: 'Manufactured in Tunisia by Medicka Lab (Beni Khalled, Nabeul).',
+        fr: 'Fabriqué par les laboratoires Michel Pierre.',
+        en: 'Manufactured by Laboratoires Michel Pierre.',
       },
     ],
-    usage: { text: { fr: '1 gélule par jour, au cours d’un repas.', en: '1 capsule per day, with a meal.' } },
+    usage: { text: { fr: '1 gélule par jour, de préférence au cours d’un repas, avec un grand verre d’eau.', en: '1 capsule per day, preferably with a meal and a large glass of water.' } },
     format: { text: { fr: 'Gélules', en: 'Capsules' } },
     packaging: { text: { fr: 'Boîte de 30 gélules', en: 'Box of 30 capsules' } },
     contraindications: [
-      {
-        fr: 'Grossesse et allaitement',
-        en: 'Pregnancy and breastfeeding',
-      },
-      {
-        fr: 'Enfants et adolescents de moins de 18 ans',
-        en: 'Children and adolescents under 18',
-      },
-      {
-        fr: 'Maladie hépatique évolutive ou antécédent de myopathie',
-        en: 'Active liver disease or history of myopathy',
-      },
+      { fr: 'Femme enceinte ou allaitante', en: 'Pregnant or breastfeeding women' },
+      { fr: 'Enfant de moins de 12 ans', en: 'Children under 12' },
       {
         fr: 'Hypersensibilité à l’un des composants',
         en: 'Hypersensitivity to any of the ingredients',
@@ -433,62 +432,41 @@ export const products: Product[] = [
     precautions: [
       ...STANDARD_PRECAUTIONS,
       {
-        fr: 'Levure de riz rouge : déconseillée après 70 ans. Association à une statine : uniquement sur avis et suivi médical (effet additif de la monacoline K).',
-        en: 'Red yeast rice: not recommended over 70 years of age. Use with a statin only on medical advice and under monitoring (additive effect of monacolin K).',
+        fr: 'Traitement anticoagulant (AVK) : avis médical — la coenzyme Q10 peut diminuer l’effet de la warfarine.',
+        en: 'Anticoagulant (VKA) treatment: seek medical advice — coenzyme Q10 may reduce the effect of warfarin.',
       },
       {
-        fr: 'Douleurs ou faiblesse musculaires inexpliquées : arrêter et consulter.',
-        en: 'Unexplained muscle pain or weakness: stop and seek medical advice.',
-      },
-      {
-        fr: 'Éviter le jus de pamplemousse et les inhibiteurs du CYP3A4 (macrolides, antifongiques azolés).',
-        en: 'Avoid grapefruit juice and CYP3A4 inhibitors (macrolides, azole antifungals).',
-      },
-      {
-        fr: 'Coenzyme Q10 : peut diminuer l’effet de la warfarine — avis médical en cas de traitement anticoagulant.',
-        en: 'Coenzyme Q10 may reduce the effect of warfarin — seek medical advice if on anticoagulants.',
+        fr: 'Maladie chronique ou prise de médicaments : consulter un professionnel de santé.',
+        en: 'Chronic illness or ongoing medication: consult a healthcare professional.',
       },
       NOT_A_TREATMENT,
     ],
     hcpNotes: [
       {
-        fr: 'La monacoline K est chimiquement identique à la lovastatine. Dans l’UE, l’apport en monacolines doit rester inférieur à 3 mg/jour.',
-        en: 'Monacolin K is chemically identical to lovastatin. In the EU, monacolin intake must remain below 3 mg/day.',
-      },
-      {
-        fr: 'Vitamine B3 (54 mg) : la limite supérieure de sécurité est de 900 mg/j pour le nicotinamide, mais de 10 mg/j pour l’acide nicotinique (bouffées vasomotrices). La forme doit être confirmée.',
-        en: 'Vitamin B3 (54 mg): the upper safe level is 900 mg/day for nicotinamide but 10 mg/day for nicotinic acid (flushing). The form must be confirmed.',
+        fr: 'Vitamine B3 sous forme de nicotinamide (54 mg) : limite supérieure de sécurité de 900 mg/j, sans bouffées vasomotrices.',
+        en: 'Vitamin B3 as nicotinamide (54 mg): upper safe level of 900 mg/day, no flushing.',
       },
       {
         fr: 'Les mécanismes présentés relèvent de la biologie générale de la CoQ10. Ils ne constituent pas une démonstration d’efficacité du produit.',
         en: 'The mechanisms shown describe the general biology of CoQ10. They do not demonstrate the efficacy of the product.',
       },
     ],
-    references: ['rich-2010', 'bentinger-2007', 'nccih-coq10', 'marcoff-2007', 'qu-2018', 'eu-432-2012', 'eu-1169-2011', 'eu-2022-860'],
+    references: ['rich-2010', 'bentinger-2007', 'nccih-coq10', 'marcoff-2007', 'qu-2018', 'eu-432-2012', 'eu-1169-2011'],
     validationStatus: 'pending',
     validationNotes: [
       {
-        fr: 'Composition confirmée par l’emballage 30 gélules (par gélule). Le deck Figma (berbérine, silymarine, CoQ10 200 mg) est obsolète.',
-        en: 'Composition confirmed by the 30-capsule pack (per capsule). The Figma deck (berberine, silymarin, CoQ10 200 mg) is obsolete.',
-      },
-      {
-        fr: 'À déclarer : forme de la vitamine B3 et teneur en monacolines. CoQ10 sous forme ubiquinone (script produit du 03/11/2026).',
-        en: 'To declare: vitamin B3 form and monacolin content. CoQ10 as ubiquinone (product script of 3 Nov 2026).',
-      },
-      {
-        fr: 'Indications (dyslipidémie mixte, statines, risque thromboembolique, diabète) et « fonction hépatique » reprises du script produit du 03/11/2026. L’allégation UE de la choline s’applique à partir de 82,5 mg/j.',
-        en: 'Indications (mixed dyslipidaemia, statins, thromboembolic risk, diabetes) and “liver function” taken from the product script of 3 Nov 2026. The EU choline claim applies from 82.5 mg/day.',
+        fr: 'Composition, indications, posologie et précautions reprises du nouveau flyer A5 (19/12/2026). Vitamine B12 (hydroxocobalamine, 100 µg) désormais déclarée ; plus de levure de riz rouge.',
+        en: 'Composition, indications, dosage and precautions from the new A5 flyer (19 Dec 2026). Vitamin B12 (hydroxocobalamin, 100 µg) now declared; red yeast rice removed.',
       },
     ],
     story: 'coq10',
     packCount: 30,
-    manufacturer: { fr: 'Medicka Lab — Beni Khalled, Nabeul', en: 'Medicka Lab — Beni Khalled, Nabeul' },
+    manufacturer: { fr: 'Laboratoires Michel Pierre', en: 'Laboratoires Michel Pierre' },
     source: {
-      fr: 'Emballage BioQ10+ 30 gélules — composition par gélule (photos du 03/11/2026).',
-      en: 'BioQ10+ 30-capsule pack — composition per capsule (photos of 3 Nov 2026).',
+      fr: 'Nouveau flyer BioQ10+ A5 (composition par gélule), 19/12/2026.',
+      en: 'New BioQ10+ A5 flyer (composition per capsule), 19 Dec 2026.',
     },
   },
-
   // ─────────────────────────────────────────────────────────── BIOBERBERINE+
   {
     id: 'bioberberine',
@@ -1358,13 +1336,8 @@ export const products: Product[] = [
 /** Full range order — opening, about and « Notre gamme ». */
 const RANGE_ORDER = ['bioberberine', 'bioq10', 'biodigest', 'bio3mag', 'biod3k2', 'biogrippal']
 
-/** Theme of this meeting — detailed slides only. */
-const THEME_ORDER = [
-  'biogrippal',
-  'biod3k2',
-  'bio3mag',
-  // 'biodigest',
-]
+/** Products developed in the deck after the range overview (BioTenseur stays hidden). */
+const THEME_ORDER = ['bioberberine', 'bioq10', 'biodigest', 'bio3mag', 'biod3k2', 'biogrippal']
 
 function sortBy(order: string[]) {
   return (a: { id: string }, b: { id: string }) => {

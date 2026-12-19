@@ -11,7 +11,7 @@ export function OpeningSlide() {
   const { l, t } = useI18n()
   const { isPrint, layout } = useSlide()
   const spread = layout === 'flow' ? 92 : 252
-  const fan = catalog.slice(0, 5)
+  const fan = catalog
   const center = (fan.length - 1) / 2
 
   return (

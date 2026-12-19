@@ -20,6 +20,22 @@ interface PackshotProps {
 export function Packshot({ product, className = '', float = true, glow = true, eager = false, fill = false }: PackshotProps) {
   const { isPrint } = useSlide()
   const animate = float && !isPrint
+  if (product.image3d) {
+    return (
+      <div className={`relative ${className}`}>
+        <motion.img
+          src={product.image3d}
+          alt={`${product.name} — packaging`}
+          className={`relative mx-auto block h-auto max-w-full object-contain ${fill ? 'w-full' : 'max-h-[300px] @4xl:max-h-[560px]'}`}
+          animate={animate ? { y: [0, -10, 0] } : undefined}
+          transition={animate ? { duration: 6, repeat: Infinity, ease: 'easeInOut' } : undefined}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding={eager ? 'sync' : 'async'}
+          draggable={false}
+        />
+      </div>
+    )
+  }
   return (
     <div className={`relative ${className}`}>
       {glow && (

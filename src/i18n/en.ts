@@ -110,6 +110,13 @@ export const en: Dictionary = {
     madeIn: 'Made in Tunisia',
     chartTitle: 'Dose of each vitamin, per capsule',
     chartSub: 'As % of the NRV — the line marks 100%',
+    slogan: 'Energy, at the heart of your cells.',
+    pillarEnergy: 'Cellular energy',
+    pillarHomocysteine: 'Homocysteine',
+    pillarHomocysteineSub: 'Bioactive B9 (5-MTHF) + B12',
+    pillarVitamins: 'B vitamins',
+    compositionTitle: 'The new formula, per capsule',
+    plusVitamins: '+ 6 B vitamins',
   },
   closing: {
     title: 'Committed to evidence-based micronutrition.',

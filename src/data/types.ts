@@ -42,6 +42,12 @@ export interface Mechanism {
   refs?: string[]
 }
 
+export interface Indication extends L {
+  /** Short explanation under the indication */
+  note?: L
+  icon?: 'energy' | 'medication' | 'heart' | 'active'
+}
+
 export interface PracticalField {
   text: L
   pending?: boolean
@@ -68,6 +74,8 @@ export interface Product {
   positioning: L
   description: L
   image: string
+  /** Transparent 3-D render of the pack (own shadow included); preferred by <Packshot> when set */
+  image3d?: string
   /** width / height of the packaging artwork, used to avoid any cropping */
   imageAspect: number
   /** Theme accent for the product's slides */
@@ -77,7 +85,7 @@ export interface Product {
   ingredients: Ingredient[]
   excipients?: L
   /** Therapeutic indications shown on the product's indications slide */
-  indications: L[]
+  indications: Indication[]
   mechanisms: Mechanism[]
   diagram: DiagramId
   differentiators: L[]

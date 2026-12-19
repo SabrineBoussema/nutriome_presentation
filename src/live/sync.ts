@@ -101,6 +101,7 @@ function loadConfig(): EventConfig {
   const migrate = v < 3
   const migrateProducts = v < 4
   const migrateTheme = v < 5
+  const migrateRange = v < 6
   const screens: ScreenDef[] = DEFAULT_EVENT.screens.map((d) => {
     const s = stored.screens?.find((x) => x.id === d.id)
     const merged = s ? { ...d, loop: s.loop, duration: s.duration } : d
@@ -112,17 +113,21 @@ function loadConfig(): EventConfig {
   const presenter = {
     ...DEFAULT_EVENT.presenter,
     ...stored.presenter,
-    ...(migrateProducts || migrateTheme ? { topic: DEFAULT_EVENT.presenter.topic } : {}),
+    ...(migrateProducts || migrateTheme || migrateRange ? { topic: DEFAULT_EVENT.presenter.topic } : {}),
   }
   const program = migrateTheme
     ? DEFAULT_EVENT.program
-    : (stored.program ?? DEFAULT_EVENT.program).map((item) =>
-        migrateProducts && /deux compléments/.test(item.title) ? { ...item, title: item.title.replace('deux', 'trois') } : item,
-      )
+    : (stored.program ?? DEFAULT_EVENT.program).map((item) => {
+        if (migrateProducts && /deux compléments/.test(item.title)) return { ...item, title: item.title.replace('deux', 'trois') }
+        if (migrateRange && /BioGrippal|trois compléments/.test(item.title)) {
+          return { ...item, title: 'Présentation de la gamme Nutriome Labs' }
+        }
+        return item
+      })
   return {
     ...DEFAULT_EVENT,
     ...stored,
-    version: 5,
+    version: 6,
     ...(migrateTheme ? { theme: DEFAULT_EVENT.theme, startsAt: DEFAULT_EVENT.startsAt, next: DEFAULT_EVENT.next } : {}),
     screens,
     loopOrder,

@@ -109,6 +109,13 @@ export const fr = {
     madeIn: 'Fabriqué en Tunisie',
     chartTitle: 'Dosage de chaque vitamine, par gélule',
     chartSub: 'En % des VNR — le trait marque 100 %',
+    slogan: 'L’énergie, au cœur de vos cellules.',
+    pillarEnergy: 'Énergie cellulaire',
+    pillarHomocysteine: 'Homocystéine',
+    pillarHomocysteineSub: 'B9 bioactive (5-MTHF) + B12',
+    pillarVitamins: 'Vitamines B',
+    compositionTitle: 'La nouvelle formule, par gélule',
+    plusVitamins: '+ 6 vitamines du groupe B',
   },
   closing: {
     title: 'Engagés pour une micronutrition fondée sur les preuves.',

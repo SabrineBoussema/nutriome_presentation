@@ -1,6 +1,6 @@
 import { Globe, Mail, Phone } from 'lucide-react'
 import { company } from '../../../data/company'
-import { products } from '../../../data/products'
+import { catalog } from '../../../data/products'
 import { useI18n } from '../../../i18n'
 import { Logo } from '../../ui/Logo'
 import { Reveal } from '../../ui/Reveal'
@@ -12,7 +12,6 @@ export function ClosingSlide() {
     { icon: Mail, value: company.email, href: `mailto:${company.email}` },
     { icon: Phone, value: company.phone, href: `tel:${company.phone.replace(/\s/g, '')}` },
   ]
-  const featured = ['biodigest', 'bio3mag'].map((id) => products.find((p) => p.id === id)).filter((p) => p !== undefined)
   return (
     <section className="relative flex min-h-full w-full flex-col overflow-hidden bg-ivory grain text-ink @4xl:h-full">
       <div className="relative z-10 grid flex-1 items-center gap-10 px-6 pb-28 pt-12 @4xl:grid-cols-[1.4fr_1fr] @4xl:gap-20 @4xl:px-24 @4xl:pb-16">
@@ -45,20 +44,17 @@ export function ClosingSlide() {
             ))}
           </ul>
         </Reveal>
-        <div className="grid grid-cols-1 gap-3 @md:grid-cols-2">
-          {featured.map((p, i) => (
+        <div className="grid grid-cols-3 gap-2">
+          {catalog.map((p, i) => (
             <Reveal
               key={p.id}
-              delay={0.45 + i * 0.12}
-              className="flex items-center gap-3 rounded-[24px] border border-navy/[0.06] bg-white px-4 py-3 shadow-[0_16px_40px_-34px_rgb(14_26_43/0.45)]"
+              delay={0.4 + i * 0.06}
+              className="flex flex-col items-center rounded-[18px] border border-navy/[0.06] bg-white px-2 py-2 shadow-[0_16px_40px_-34px_rgb(14_26_43/0.45)]"
             >
-              <img src={p.image} alt={p.name} className="h-16 w-auto shrink-0 rounded-md object-contain shadow-sm @4xl:h-20" draggable={false} />
-              <div className="min-w-0">
-                <p className="font-semibold text-navy @4xl:text-[21.5px]" style={{ color: p.accent }}>
-                  {p.name}
-                </p>
-                <p className="text-[15.5px] leading-snug text-slate @4xl:text-[17px]">{p.usage?.text.fr}</p>
-              </div>
+              <img src={p.image} alt={p.name} className="h-14 w-auto object-contain @4xl:h-[72px]" draggable={false} />
+              <p className="mt-1 text-center text-[12px] font-semibold leading-tight @4xl:text-[15px]" style={{ color: p.accent }}>
+                {p.name}
+              </p>
             </Reveal>
           ))}
         </div>

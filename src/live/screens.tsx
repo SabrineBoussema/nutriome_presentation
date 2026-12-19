@@ -528,11 +528,11 @@ function Malek({ config }: ScreenProps) {
                 src={p.image}
                 alt={p.name}
                 draggable={false}
-                className="absolute w-[360px] rounded-[22px] bg-white shadow-[0_50px_100px_-40px_rgba(0,0,0,.9)]"
+                className="absolute w-[240px] rounded-[18px] bg-white shadow-[0_40px_80px_-36px_rgba(0,0,0,.9)]"
                 style={{
-                  left: 90 + offset * 120,
-                  top: 40 + Math.abs(offset) * 110 + (offset > 0 ? 40 : 0),
-                  rotate: offset * 7,
+                  left: 80 + offset * 72,
+                  top: 80 + Math.abs(offset) * 48,
+                  rotate: offset * 6,
                   zIndex: 10 - Math.abs(offset),
                 }}
                 initial={{ opacity: 0, x: 120 }}

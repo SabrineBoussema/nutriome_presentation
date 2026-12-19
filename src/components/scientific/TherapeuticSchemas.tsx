@@ -457,10 +457,10 @@ export const therapeuticSchemas: Record<string, SchemaDef> = {
     caption: ['La coenzyme Q10 au cœur de la mitochondrie', 'Coenzyme Q10 at the heart of the mitochondrion'],
     Illustration: Mitochondrion,
     targets: [
-      T('Lipides', 'Lipids', 'Dyslipidémie mixte', 'Mixed dyslipidaemia'),
+      T('Énergie', 'Energy', 'Fatigue, baisse de vitalité', 'Tiredness, low vitality'),
       T('Statines', 'Statins', 'Compense le déficit en Q10', 'Offsets CoQ10 depletion'),
-      T('Cœur & circulation', 'Heart & circulation', 'Risque thromboembolique', 'Thromboembolic risk'),
-      T('Diabète', 'Diabetes', 'Prévention, hors statines', 'Prevention, without statins'),
+      T('Homocystéine', 'Homocysteine', 'B9 bioactive et B12', 'Bioactive B9 and B12'),
+      T('Seniors & sportifs', 'Older adults & athletes', 'CoQ10 en baisse avec l’âge', 'CoQ10 declines with age'),
     ],
   },
   bioberberine: {

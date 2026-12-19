@@ -21,6 +21,7 @@ import { ProductPitchSlide } from '../commercial/ProductPitchSlide'
 import type { SlideDef } from '../../data/presentation'
 import { useI18n } from '../../i18n'
 import { MagMoleculesSlide, MagPillarsSlide } from '../products/bio3mag/Bio3MagSlides'
+import { Q10CompositionSlide } from '../products/coq10/Q10CompositionSlide'
 import { Q10HighlightsSlide } from '../products/coq10/Q10HighlightsSlide'
 import { Q10RevealSlide } from '../products/coq10/Q10RevealSlide'
 import { CompositionSlide } from '../products/CompositionSlide'
@@ -128,6 +129,8 @@ export function SlideRenderer({ slide }: { slide: SlideDef }) {
       return <ProductPitchSlide product={product} />
     case 'q10-highlights':
       return <Q10HighlightsSlide product={product} />
+    case 'q10-composition':
+      return <Q10CompositionSlide product={product} />
     case 'q10-reveal':
       return <Q10RevealSlide product={product} />
     case 'q10-mitochondrion':

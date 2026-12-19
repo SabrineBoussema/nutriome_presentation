@@ -44,6 +44,7 @@ export type SlideKind =
   | 'mag-molecules'
   | 'mag-physiology'
   | 'q10-reveal'
+  | 'q10-composition'
   | 'q10-mitochondrion'
   | 'q10-mechanism'
   | 'q10-highlights'
@@ -89,7 +90,17 @@ const S = {
   end: { fr: 'Conclusion', en: 'Closing' },
 }
 
-const SCRIPT: Record<string, { hero: L; composition: L; schema: L; indications: L }> = {
+const SCRIPT: Record<string, { hero?: L; composition: L; schema?: L; indications: L }> = {
+  bioq10: {
+    composition: {
+      fr: 'Par gélule : CoQ10 200 mg, B1 4,2 mg, B2 4,8 mg, B3 54 mg, B5 18 mg, B9 (5-MTHF) 400 µg, B12 (hydroxocobalamine) 100 µg. Insister sur la B9 déjà active et son association à la B12 pour le métabolisme de l’homocystéine.',
+      en: 'Per capsule: CoQ10 200 mg, B1 4.2 mg, B2 4.8 mg, B3 54 mg, B5 18 mg, B9 (5-MTHF) 400 µg, B12 (hydroxocobalamin) 100 µg. Stress the already-active B9 and its pairing with B12 for homocysteine metabolism.',
+    },
+    indications: {
+      fr: 'Fatigue ; complément d’un traitement par statines (sans le remplacer) ; homocystéine élevée ; seniors et sportifs. Les données sur la CoQ10 dans les myalgies sous statines restent hétérogènes. Sous AVK : avis médical.',
+      en: 'Tiredness; alongside statins (never instead of them); raised homocysteine; older adults and athletes. Data on CoQ10 in statin-associated myalgia remain heterogeneous. On VKAs: medical advice.',
+    },
+  },
   biodigest: {
     hero: {
       fr: 'Le BioDigest est un complément alimentaire innovant axé sur la santé gastro-intestinale. Sa particularité : le Zinc Carnosine, pour traiter et protéger l’estomac sans altérer ses fonctions naturelles.',
@@ -141,7 +152,7 @@ function productSlides(p: Product, mode: PresentationMode = 'scientifique'): Sli
     notes,
     takeaway: TAKEAWAYS[kind],
   })
-  const composition = base('composition', { fr: 'Composition', en: 'Composition' }, 1, script?.composition ?? {
+  const composition = base(p.story === 'coq10' ? 'q10-composition' : 'composition', { fr: 'Composition', en: 'Composition' }, 1, script?.composition ?? {
     fr: 'Rappeler la base de calcul de chaque quantité, et signaler les valeurs en attente de validation.',
     en: 'State the basis of each amount, and point out values pending validation.',
   })
@@ -168,8 +179,8 @@ function productSlides(p: Product, mode: PresentationMode = 'scientifique'): Sli
   const hero =
     p.story === 'coq10'
       ? base('q10-reveal', { fr: 'Nouvelle Coenzyme Q10', en: 'New Coenzyme Q10' }, 1, {
-          fr: 'Lancement de BioQ10+.',
-          en: 'BioQ10+ launch.',
+          fr: 'Lancement du nouveau BioQ10+ : nouvel étui, nouvelle formule. CoQ10 200 mg, B9 bioactive (5-MTHF) et B12.',
+          en: 'Launch of the new BioQ10+: new pack, new formula. CoQ10 200 mg, bioactive B9 (5-MTHF) and B12.',
         })
       : base('product-hero', { fr: p.name, en: p.name }, 1, script?.hero)
 
@@ -278,8 +289,8 @@ export function buildDeck(onlySlug?: string, mode: PresentationMode = 'scientifi
       section: S.range,
       title: { fr: 'Notre gamme', en: 'Our range' },
       notes: {
-        fr: 'Montrer la gamme complète. Ce soir, on développe seulement trois formules : BioGrippal, BioD3K2, puis Bio3Mag.',
-        en: 'Show the full range. Tonight we only develop three formulas: BioGrippal, BioD3K2, then Bio3Mag.',
+        fr: 'Gamme complète, hors BioTenseur : BioBerberine+, BioQ10+, BioDigest, Bio3Mag, BioD3K2+, BioGrippal.',
+        en: 'Full range except BioTenseur: BioBerberine+, BioQ10+, BioDigest, Bio3Mag, BioD3K2+, BioGrippal.',
       },
     }]),
     ...themeCatalog.flatMap((p) => productSlides(p, mode)),

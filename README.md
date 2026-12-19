@@ -141,7 +141,7 @@ The production bundle is about 190 kB of JavaScript (gzip), split into React, Mo
 **Not used:** claims that are therapeutic or not supported for the product, for example "normalise la pression artérielle", "contrôle du diabète", "cliniquement prouvé", "GMP certifié", "haute absorption", and the disease "indications" list in the Figma deck. The site's counters and event list were also left out because they could not be verified.
 
 **Open items** (each is also shown in the deck's appendix):
-- **BioQ10+ / New Coenzyme Q10**: the per-capsule composition and the 30-capsule box are **confirmed from the pack** (3 Nov 2026), so the old Figma formula is obsolete. Dosage set to 1 capsule per day (validated by Nutriome, 3 Nov 2026). Still open: the vitamin B3 form (nicotinamide or nicotinic acid, which have very different upper safe levels), the CoQ10 form, the monacolin content, and the pack's "fonction hépatique" claim, which no authorised claim covers at these amounts.
+- **BioQ10+ / New Coenzyme Q10**: composition, indications, dosage and precautions come from the new A5 flyer and pack (19 Dec 2026): CoQ10 200 mg, B1, B2, B3 (nicotinamide), B5, B9 (5-MTHF) and B12 (hydroxocobalamin, 100 µg). Still open: the CoQ10 form.
 - **Bio3Mag**: the elemental magnesium value (70.5 mg on the site) is not shown until the supplier specification is validated. The pack says 30 capsules, the site says 60.
 - **BioD3K2+**: the K2 and magnesium quantities on the site are internally inconsistent.
 - **BioGrippal**: the dosage and pack size are missing.

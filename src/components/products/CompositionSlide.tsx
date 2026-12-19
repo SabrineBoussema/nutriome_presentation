@@ -16,7 +16,7 @@ export function CompositionSlide({ product }: { product: Product }) {
   const quantified = product.ingredients.filter((i) => i.quantity !== undefined && !i.derived)
   const quantifiedMg = quantified.filter((i) => i.unit === 'mg')
   // Mass bar only for mg quantities (never mix µg / UI into a milligram total)
-  const showBar = quantifiedMg.length > 1 && quantifiedMg.length <= 5
+  const showBar = quantifiedMg.length > 1 && quantifiedMg.length <= 5 && quantifiedMg.length === quantified.length
   const total = quantifiedMg.reduce((s, i) => s + (i.quantity ?? 0), 0)
   const shades = [product.accent, `${product.accent}cc`, `${product.accent}99`, `${product.accent}70`, `${product.accent}50`, `${product.accent}38`, `${product.accent}28`, `${product.accent}1c`]
   const showPending = presentationConfig.showValidationBadges
@@ -49,7 +49,7 @@ export function CompositionSlide({ product }: { product: Product }) {
       </div>
 
       <div className="flex flex-1 flex-col justify-center">
-      <div className={`mt-8 grid gap-3 @md:grid-cols-2 @4xl:gap-4 ${many ? '@4xl:mt-5' : '@4xl:mt-10'} ${many || product.ingredients.length === 4 ? '@4xl:grid-cols-4' : product.ingredients.length === 5 ? '@4xl:grid-cols-5' : '@4xl:grid-cols-3'}`}>
+      <div className={`mt-8 grid gap-3 @md:grid-cols-2 @4xl:gap-4 ${many ? '@4xl:mt-5' : '@4xl:mt-10'} ${product.ingredients.length === 6 ? '@4xl:grid-cols-3' : many || product.ingredients.length === 4 ? '@4xl:grid-cols-4' : product.ingredients.length === 5 ? '@4xl:grid-cols-5' : '@4xl:grid-cols-3'}`}>
         {product.ingredients.map((ing, i) => (
           <Reveal key={i} delay={0.12 + i * 0.06}>
             <div

@@ -44,7 +44,7 @@ export interface ProgramItem {
 }
 
 export interface EventConfig {
-  version: 5
+  version: 6
   eyebrow: string
   theme: string
   /** ISO date-time with offset, e.g. 2026-11-26T19:30:00+01:00 */
@@ -92,17 +92,17 @@ export const SCREENS: ScreenDef[] = [
 export const LOOP_ORDER: ScreenId[] = ['welcome', 'theme', 'about', 'vision', 'range', 'collaborate']
 
 export const DEFAULT_EVENT: EventConfig = {
-  version: 5,
+  version: 6,
   eyebrow: 'EPU scientifique',
   theme: 'Immunité et infections respiratoires hivernales : prévention et place de la micronutrition',
   startsAt: '2026-12-08T19:30:00+01:00',
   // portrait '' = official portrait bundled with the app (an uploaded photo is stored as a data URL)
   speaker: { name: 'Dr Amin GASMI', title: 'Conférencier international', portrait: '' },
-  presenter: { name: 'Malek Nabli', topic: 'Présentation de BioGrippal, BioD3K2 et Bio3Mag, en lien avec la thématique de ce soir' },
+  presenter: { name: 'Malek Nabli', topic: 'Présentation de la gamme Nutriome Labs' },
   program: [
     { title: 'Accueil et introduction', speaker: 'Nutriome Labs' },
     { title: 'Intervention scientifique', speaker: 'Dr Amin Gasmi' },
-    { title: 'Présentation de BioGrippal, BioD3K2 et Bio3Mag', speaker: 'Malek Nabli' },
+    { title: 'Présentation de la gamme Nutriome Labs', speaker: 'Malek Nabli' },
     { title: 'Reprise de la conférence scientifique', speaker: 'Dr Amin Gasmi' },
     { title: 'Questions et réponses', speaker: 'Avec les participants' },
     { title: 'Remerciements et clôture', speaker: 'Nutriome Labs' },
