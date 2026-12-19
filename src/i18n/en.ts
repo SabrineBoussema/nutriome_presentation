@@ -97,7 +97,7 @@ export const en: Dictionary = {
   },
   coq10: {
     launch: 'Launch',
-    revealTitle: 'The new Coenzyme Q10',
+    revealTitle: 'The new BioQ10+',
     mitoEyebrow: 'Cellular energy',
     mitoTitle: 'Inside the mitochondrion',
     mechEyebrow: 'Mechanism',

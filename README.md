@@ -1,6 +1,6 @@
 # Nutriome Labs — Interactive Product Presentation
 
-A full-screen, animated business and scientific presentation of the Nutriome Labs range, for pharmacists, healthcare professionals, sales representatives and partners. It is built with React, TypeScript, Vite, Tailwind CSS v4 and Motion, and deploys to Vercel as a static site.
+A full-screen, animated business and scientific presentation of the Nutriome Labs range, for pharmacists, healthcare professionals, sales representatives and partners. It is built with React, TypeScript, Vite, Tailwind CSS v4 and Motion, and deploys as a static site on o2switch (Apache).
 
 Typography: Fraunces (headlines) and Plus Jakarta Sans (text), chosen for legibility on projectors. Inside the slide canvas, small text sizes are enlarged through CSS variables (`.slide-canvas` in `src/styles/index.css`).
 
@@ -30,7 +30,7 @@ npm run lint
 
 Add `&lang=en` to any URL to open it in English.
 
-`vercel.json` rewrites every non-asset path to `index.html`, so all routes work on direct access and on refresh.
+On o2switch, `public/.htaccess` rewrites every non-file path to `index.html`, so all routes work on direct access and on refresh.
 
 ## Presenter controls
 
@@ -120,15 +120,20 @@ Once the scientific or regulatory team has checked a value against the final pac
 | `src/assets/logos/` | `nutriome-logo[-variant].png` | `nutriome-logo-tight.png` |
 | `src/assets/scientific/` | `<topic>-<subject>.webp` | `coq10-chaine-respiratoire.webp` |
 
-Vite hashes and caches images at build time. `vercel.json` serves `/assets/*` as immutable. Set `imageAspect` (width ÷ height) in the registry so the packshot frame matches the artwork and nothing gets cropped.
+Vite hashes and caches images at build time. `.htaccess` serves hashed assets as immutable. Set `imageAspect` (width ÷ height) in the registry so the packshot frame matches the artwork and nothing gets cropped.
 
 `src/assets/scientific/*.webp` are the existing raster illustrations from nutriome.tn. They are kept for reference and are **not bundled**. The deck uses its own SVG diagrams, which can be animated and translated.
 
-## Deployment (Vercel)
+## Deployment (o2switch)
 
-1. Push the repository to GitHub/GitLab and import it in Vercel. The framework is detected as Vite.
-2. `vercel.json` already sets the build command (`npm run build`), the output directory (`dist`), the SPA rewrites and the asset cache headers.
-3. No environment variables are needed.
+This is a static frontend. **Do not** use cPanel « Setup Node.js App » — that tool is for backends. Build locally, then upload `dist/` to the domain folder (`public_html` or the subdomain document root).
+
+1. `npm run pack:o2switch` — type-check, production build, and a `nutriome-o2switch.zip` at the repo root (includes `.htaccess`).
+2. In cPanel → File Manager, open the domain folder. Enable « Show Hidden Files ».
+3. Upload the zip, extract it so `index.html` and `.htaccess` sit at the root of that folder (not inside a nested `dist/` directory). Replace the previous `assets/` folder.
+4. Open `https://votre-domaine.tld/presentation`. Refresh `/live` and `/admin` to confirm Apache falls back to `index.html`.
+
+No environment variables are needed. Point a subdomain (for example `presentation.nutriome.tn`) at the same folder if you do not want this site in the main `public_html`.
 
 The production bundle is about 190 kB of JavaScript (gzip), split into React, Motion and app chunks. The product and print pages are lazy-loaded.
 

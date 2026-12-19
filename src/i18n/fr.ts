@@ -96,7 +96,7 @@ export const fr = {
   },
   coq10: {
     launch: 'Lancement',
-    revealTitle: 'La nouvelle Coenzyme Q10',
+    revealTitle: 'Le nouveau BioQ10+',
     mitoEyebrow: 'Énergie cellulaire',
     mitoTitle: 'Au cœur de la mitochondrie',
     mechEyebrow: 'Mécanisme',

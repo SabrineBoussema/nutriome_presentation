@@ -178,7 +178,7 @@ function productSlides(p: Product, mode: PresentationMode = 'scientifique'): Sli
   // formulation slides are kept in the codebase but no longer part of the deck.
   const hero =
     p.story === 'coq10'
-      ? base('q10-reveal', { fr: 'Nouvelle Coenzyme Q10', en: 'New Coenzyme Q10' }, 1, {
+      ? base('q10-reveal', { fr: 'Le nouveau BioQ10+', en: 'The new BioQ10+' }, 1, {
           fr: 'Lancement du nouveau BioQ10+ : nouvel étui, nouvelle formule. CoQ10 200 mg, B9 bioactive (5-MTHF) et B12.',
           en: 'Launch of the new BioQ10+: new pack, new formula. CoQ10 200 mg, bioactive B9 (5-MTHF) and B12.',
         })
@@ -289,8 +289,8 @@ export function buildDeck(onlySlug?: string, mode: PresentationMode = 'scientifi
       section: S.range,
       title: { fr: 'Notre gamme', en: 'Our range' },
       notes: {
-        fr: 'Gamme complète, hors BioTenseur : BioBerberine+, BioQ10+, BioDigest, Bio3Mag, BioD3K2+, BioGrippal.',
-        en: 'Full range except BioTenseur: BioBerberine+, BioQ10+, BioDigest, Bio3Mag, BioD3K2+, BioGrippal.',
+        fr: 'Gamme complète, hors BioTenseur. BioQ10+ et Bio3Mag en clôture.',
+        en: 'Full range except BioTenseur. BioQ10+ and Bio3Mag close the deck.',
       },
     }]),
     ...themeCatalog.flatMap((p) => productSlides(p, mode)),

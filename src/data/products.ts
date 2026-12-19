@@ -1334,10 +1334,10 @@ export const products: Product[] = [
 ]
 
 /** Full range order — opening, about and « Notre gamme ». */
-const RANGE_ORDER = ['bioberberine', 'bioq10', 'biodigest', 'bio3mag', 'biod3k2', 'biogrippal']
+const RANGE_ORDER = ['bioberberine', 'biodigest', 'biod3k2', 'biogrippal', 'bioq10', 'bio3mag']
 
 /** Products developed in the deck after the range overview (BioTenseur stays hidden). */
-const THEME_ORDER = ['bioberberine', 'bioq10', 'biodigest', 'bio3mag', 'biod3k2', 'biogrippal']
+const THEME_ORDER = ['bioberberine', 'biodigest', 'biod3k2', 'biogrippal', 'bioq10', 'bio3mag']
 
 function sortBy(order: string[]) {
   return (a: { id: string }, b: { id: string }) => {
